@@ -10,7 +10,7 @@ First, install all dependencies. A development environment for KeYmaera X depend
 
 Additionally, we recommend the IntelliJ IDE and its Scala plugin.
 
-You will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`.
+Second, you will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`.
 
 ## Ubuntu
 
