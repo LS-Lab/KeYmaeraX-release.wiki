@@ -24,6 +24,6 @@ First, install the JRE, the JDK, Scala, and the Scala Build Tool (SBT)
  
 Second, Download, install, and activate Mathematica. (CMU students, staff, and faculty may download Mathematica from CMU.)
 
-Third, set the `JLINK_JAR_LOCATION` in your .bashrc file and then source your .bashrc. To do so, add the line `export JLINK_JAR_LOCATION="/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar"` to your .bashrc and then run `. .bashrc`
+Third, set the `JLINK_JAR_LOCATION` environmental variable in your .bashrc file and then source your .bashrc. To do so, add the line `export JLINK_JAR_LOCATION="/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar"` to your .bashrc and then run `. .bashrc`
 
 To test your installation, from the root of the repository (the directory containing build.sbt), run `sbt compile`
