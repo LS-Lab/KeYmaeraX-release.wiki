@@ -36,3 +36,7 @@ To test your installation, from the root of the repository (the directory contai
 ## "File name too long" when running `sbt compile`
 
 This is a known issue that occurs when trying to run `sbt compile` on projects with large file names on a project located in an encrypted home directory. The easiest work-around is to create a new user account that does not have an encrypted home directory, or else place your KeYmaera X project somewhere outside of your home directory.
+
+## Something about JLINK_JAR_LOCATION
+
+Make sure you've set the JLINK_JAR_LOCATION environmental variable. If you have set this variable but problems persist, try logging out and logging back in to ensure that your `.bashrc` gets sourced.
