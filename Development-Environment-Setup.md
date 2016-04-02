@@ -1,4 +1,4 @@
-# Platform-Agnostic Instructions
+#  Platform-Agnostic Instructions
 
 First, install all dependencies. A development environment for KeYmaera X depends on:
 
@@ -12,7 +12,9 @@ Additionally, we recommend the IntelliJ IDE and its Scala plugin.
 
 Second, you will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`.
 
-## Ubuntu
+After installing all dependencies and setting your environmental variable, we strongly recommend installing the IntelliJ IDE and its Scala plugin.
+
+## Ubuntu-specific Instructions## 
 
 First, install the JRE, the JDK, Scala, and the Scala Build Tool (SBT)
 
@@ -27,3 +29,10 @@ Second, Download, install, and activate Mathematica. (CMU students, staff, and f
 Third, set the `JLINK_JAR_LOCATION` environmental variable in your .bashrc file and then source your .bashrc. To do so, add the line `export JLINK_JAR_LOCATION="/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar"` to your .bashrc and then run `. .bashrc`
 
 To test your installation, from the root of the repository (the directory containing build.sbt), run `sbt compile`
+
+
+# Common Errors
+
+## "File name too long" when compiling
+
+This will happen when 
