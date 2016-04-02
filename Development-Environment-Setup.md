@@ -14,7 +14,7 @@ Second, you will need to set your `JLINK_JAR_LOCATION` environmental variable to
 
 After installing all dependencies and setting your environmental variable, we strongly recommend installing the IntelliJ IDE and its Scala plugin.
 
-## Ubuntu-specific Instructions## 
+## Ubuntu-specific Instructions
 
 First, install the JRE, the JDK, Scala, and the Scala Build Tool (SBT)
 
@@ -33,6 +33,6 @@ To test your installation, from the root of the repository (the directory contai
 
 # Common Errors
 
-## "File name too long" when compiling
+## "File name too long" when running `sbt compile`
 
-This will happen when 
+This is a known issue that occurs when trying to run `sbt compile` on projects with large file names on a project located in an encrypted home directory. The easiest work-around is to create a new user account that does not have an encrypted home directory, or else place your KeYmaera X project somewhere outside of your home directory.
