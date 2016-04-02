@@ -1,6 +1,6 @@
-# Install Dependencies
+# Platform-Agnostic Instructions
 
-A development environment for KeYmaera X depends on:
+First, install all dependencies. A development environment for KeYmaera X depends on:
 
  * The JRE
  * The JDK
@@ -10,17 +10,20 @@ A development environment for KeYmaera X depends on:
 
 Additionally, we recommend the IntelliJ IDE and its Scala plugin.
 
+You will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`.
+
 ## Ubuntu
 
- * Install the JRE, the JDK, and Scala `sudo apt-get install default-jre default-jdk scala`
+First, install the JRE, the JDK, Scala, and the Scala Build Tool (SBT)
 
- * Install the Scala Build Tool (SBT)
-
-     echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list;
-     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 642AC823;
-     sudo apt-get update;
-     sudo apt-get install sbt
+    sudo apt-get install default-jre default-jdk scala
+    echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list;
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 642AC823;
+    sudo apt-get update;
+    sudo apt-get install sbt
  
- * Download, install, and activate Mathematica. (CMU students, staff, and faculty may download Mathematica from CMU.)
+Second, Download, install, and activate Mathematica. (CMU students, staff, and faculty may download Mathematica from CMU.)
+
+Third, set the `JLINK_JAR_LOCATION` in your .bashrc file and then source your .bashrc. To do so, add the line `export JLINK_JAR_LOCATION="/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar"` to your .bashrc and then run `. .bashrc`
 
  * From the root of the repository (the directory containing build.sbt), run `sbt compile`
