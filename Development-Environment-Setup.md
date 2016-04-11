@@ -8,9 +8,7 @@ First, install all dependencies. A development environment for KeYmaera X depend
  * The Scala Build Tool (SBT),  available here: http://www.scala-sbt.org/
  * Mathematica
 
-Additionally, we recommend the IntelliJ IDE and its Scala plugin.
-
-Second, you will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`.
+Second, you will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`. Also, if you are not using a Mac or if you installed Mathematica to a non-default location, copy `default.properties` to `local.properties` and then modify the path in `local.properties`
 
 After installing all dependencies and setting your environmental variable, we strongly recommend installing the IntelliJ IDE and its Scala plugin.
 
