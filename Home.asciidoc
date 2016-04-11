@@ -1,1 +1,3 @@
 Welcome to the KeYmaeraX-release wiki!
+
+If you are interested in contributing to KeYmaera X, start with https://github.com/LS-Lab/KeYmaeraX-release/wiki/Development-Environment-Setup[Development Environment Setup]
