@@ -28,6 +28,8 @@ Second, Download, install, and activate Mathematica. (CMU students, staff, and f
 
 Third, set the `JLINK_JAR_LOCATION` environmental variable in your .bashrc file and then source your .bashrc. To do so, add the line `export JLINK_JAR_LOCATION="/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar"` to your .bashrc and then run `. .bashrc`
 
+Fourth, create a file called `local.properties` and insert `mathematica.jlink.path=/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar` or similar.
+
 To test your installation, from the root of the repository (the directory containing build.sbt), run `sbt compile`
 
 
