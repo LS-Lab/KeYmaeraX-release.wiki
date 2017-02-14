@@ -1,0 +1,315 @@
+# Syntax for Differential Dynamic Logic
+KeYmaera X uses a slightly different syntax for dL from the presentation given in lectures and papers.
+This is in order to more closely match the syntax used by common programming languages and make it easier to parse. As usual, the syntax is divided into terms, formulas, and hybrid programs.
+
+## Term Syntax
+Formally, the term syntax is
+
+TERM ::= x  | r | TERM OP TERM | (THETA)' | f(args)
+
+* x is a _program variable_, which is subtly different from a constant symbol.
+    Syntactically, x doesn't have any parentheses.
+    (Advanced material) What are the other differences?
+    Program variables get overwritten by programs and quantifiers, but constants do not.
+    Constants can be replaced with arbitrary terms using _substitution_, but program variables can't.
+    (Most of the time, substitution happens behind the scenes, but if for example you are extending KeYmaera X,
+     this will be helpful to know).
+    Since one of the things you can replace x() with is just x, they are in this sense more general.
+
+    So in short, use x if you need to overwrite a variable, x() if you don't.
+    Even if you don't need to use substitution, this is a good way to tell the reader the value won't change.
+
+    **Exercise** Is the following formula valid? Why so? _exists x. x() > 0_
+
+* r \in Q is a literal constant. 
+  Examples are 0, 1., and 3.1415.
+  r must be a rational, so 2/3 is okay but pi and sqrt(2) are not.
+  You could think of these as interpreted constant symbols: 
+  each number always has the same interpretation: itself
+
+* TERM OP TERM
+  Where each TERM is arbitrary (and they don't have to be the same as each other).
+  OP can be any of the built-in arithmetic operators: 
+  * addition + 
+  * multiplication *
+  * subtraction - (unary minus also supported)
+  * division /. Any time you divide, make sure you don't divide by zero!
+  * exponentiation ^. You can exponentiate arbitrary terms, with two caveats.
+    If the exponent contains variables/functions, KeYmaera X is very unlikely to prove anything about it 
+    automatically. If you use fractional exponents (i.e. nth-roots), you must make sure you never use them on     
+    negative numbers! 
+
+* Differential terms (TERM)' are the derivative of TERM.
+  What does this actually mean (what are the semantics)? 
+  When (TERM)' appears after an ODE, the meaning should be intuitive,
+  since the derivative is given meaning by the ODE.
+
+  What if you're not inside an ODE, or if there's an assignment [x' = TERM] after the ODE?
+  In this case you could make sense of (TERM)' as following all the equations for derivatives,
+  like (TERM1 + TERM2)' = (TERM1)' + (TERM2)'. If you apply all the equations, you'll get down to just
+  differential symbols x' (see next bullet).
+ 
+  Even this definition is messier than we would like, so instead we actually define (TERM)' as the sum of partial
+  derivatives of TERM with respect to every program variable. This definition is equivalent, but cleaner.
+
+* (TERM) You can add parentheses around any subterm to affect parsing order.
+  For complex terms, sometimes parentheses help readability if the term already parses correctly but it's  
+  not obvious to the reader. Just don't go overboard and put them everywhere :-) 
+
+* f(args) is a _function_, applied to the arguments **args**. 
+
+Functions come in a few flavors:
+1 _Interpreted_ functions are functions that mean something special.
+   As of this writing the only interpreted functions are _min_, _max_, and _abs_,
+   which take exactly two arguments and have their standard meanings.
+   These functions can be useful for advanced proofs. They are generally not needed in simple
+   proofs such as course labs.
+2 (Advanced material) _Uninterpreted_ functions are functions that don't mean anything specific.
+   All other functions are in this category, e.g. f(x), g(y), reticulate(spline).
+   Because we don't know what function it is, when we prove something about f(x), we're
+   proving that it's true **no matter** what f is, so the proof can't assume anything about f.
+   Uninterpreted functions should not come up when proving things about a specific model,
+   but if you ever try to prove your own axioms or proof rules, they can be useful.
+   Within uninterpreted functions there is another class special enough to deserve its own mention.
+3  (Advanced material) _Constant symbols_ (e.g f(), c()) are uninterpreted function symbols with no arguments.
+   These stand for unknown real numbers (i.e. they are always universally quantified).
+   Use these in your models for values that should never change.
+   They will also be introduced sometimes when you run a proof step in KeYmaera X.
+
+   **Exercise:** Are these formulas valid? 
+   * max(x(), y()) = x() | max(x(), y()) = y()
+   * (e()^x())' = (e()^x())
+   * cos(x())^2 + sin(x())^2 = 1
+   * i()^2 = -1
+   * E() = m()*c()^2
+
+## Formula Syntax
+Formally, the formula syntax is
+
+FORMULA ::= 
+   true | false  | "FORMULA | FORMULA" 
+ | !FORMULA | FORMULA & FORMULA 
+ | FORMULA -> FORMULA | FORMULA <-> FORMULA
+ | TERM = TERM | TERM > TERM | TERM >= TERM 
+ | TERM < TERM | TERM <= TERM 
+ | \forall x FORMULA | \exists x FORMULA
+ | [HP]FORMULA | <HP>FORMULA
+ | (FORMULA)
+ (Advanced material)
+ | p(args) |C(FORMULA)
+
+* true and false are always true and always false, respectively
+* |, !, &, ->, and <-> are the standard classical propositional connectives
+ or, not, and, implies, and equivalence.
+* =, >, >=, <, <= are standard comparison operators on the reals
+* Boxes [HP]FORMULA and diamonds <HP>FORMULA are modal formulas with the meaning that 
+  [HP]FORMULA is true if FORMULA is true after all possible executions of HP and 
+  <HP>FORMULA is true if FORMULA is in true in at least one execution.
+
+  We use boxes to prove _safety_ properties, like "the car never hits the other car".
+  Diamonds, on the other hand, can be used to prove _liveness_ properties, like 
+  "the car eventually gets to the destination, but I don't know how long it will take"
+
+* \forall, \exists are quantifiers over real numbers. They behave as standard in first-order logic.
+  They always quantify over program variables, never constant symbols.
+
+* (FORMULA) You can add parentheses around any subformula to affect parsing order.
+  For complex formulas, sometimes parethesis help readability if the formula already parses correctly but it's  
+  not obvious to the reader. Just don't go overboard and put them everywhere :-) 
+
+(Advanced Material)
+* p(args) is an uninterpreted predicate symbol: a predicate (i.e. boolean-valued function) 
+  that depends only on the real-valued arguments "args". 
+  Unlike with functions, there are no interpreted predicate symbols, though "true" and "false" could be 
+  understood as nullary predicate symbols and the comparison operators <, <=, =, >=, > can be understood as
+  binary predicate symbols. Predicate symbols only take reals as arguments.
+
+* C(FORMULA) is a unary predicational symbol (also known as a quantifier symbol).
+  Unlike a predicate symbol, it takes a formula as an argument.
+  It is best understood as a function from formulas to booleans, not from booleans to booleans.
+  Why is that, you ask? A function from booleans to booleans would only be allowed to see the
+  value of FORMULA in the current state, but predicationals have the magic power of looking at other states
+  by inserting quantifiers around the formula.
+  For example, the following is a valid proof:
+
+                      
+    *
+    -------------------------------
+    (y^2 > x^2) <-> abs(y) > abs(x)
+    ------------------------------------------------------------------------
+    (\forall x \exists y y^2 > x^2) <-> (\forall x \exists y abs(y) > abs(x))
+
+Where here C(p()) = \forall x \exists y p()
+
+## Hybrid Program Syntax
+Formally, a hybrid program is:
+
+HP ::= 
+  x := TERM;
+| x :=*; (no space after :=)
+| ?FORMULA;
+| HP HP
+| HP ++ HP
+| HP*
+| x' = TERM, .... & FORMULA
+| {HP}
+
+* Assignment x := TERM assigns the current value of TERM to x, which can be either a program variable or
+  differential symbol.
+
+* Nondeterministic assignment x :=* overwrites x nondeterministically with any real value.
+  Inside a box (e.g [x :=*]x > 0) this means we don't get to pick x and have to assume it could be anything,
+  so [x :=*]x > 0 is false because sometimes x is -1.
+  Inside a diamond, we get to pick x, so <x :=*>x > 0 is true because we can pick x = 1.
+
+* Tests ?FORMULA fail if FORMULA is false, else do nothing. FORMULA can be any formula, but is most often first-   
+  order logic (usually doesn't contain programs).
+
+* Sequential Composition HP1 HP2 runs HP1 then runs HP2 in the resulting state.
+  Note this is different from the lecture/paper presentation, where this would be HP1; HP2.
+  Instead ; is a _terminator_ in the KeYmaera X presentation, appearing after every assignment and test.
+
+  For 15-424 students: We will not test you on silly syntax details, at least not on purpose.
+  The reason for going into all this detail is to make you less confused if you're having trouble
+  writing a model that parses. See the examples/exercises after this section for more help.
+
+* Nondeterministic Choice HP1 ++ HP2 nondeterminstically chooses to run either HP1 or HP2.
+
+* Nondeterministic Iteration HP* nondeterministically runs HP any finite number of times (including 0).e
+
+* ODE Evolution x' = TERM, .... & FORMULA evolves the system of differential equations consisting of all the 
+  "x' = TERM"s for a nondeterministic length of time, so long as FORMULA holds true everywhere throughout the   
+  evolution. Note that there is no semicolon.
+
+  If you want two domain constraints, you just make FORMULA a conjunction. 
+  Now there's two &'s but they mean different things: one connects an ODE to its domain, the other is 
+  conjunction:
+
+  e.g. {x' = v, v' = a & v >= 0 & x >= 0} parses as {x' = v, v' = a & (v >= 0 & x >= 0)}
+
+  The the domain (and ampersand) is omitted it is implied to be "true"
+
+  (Advanced Material)
+  ODE systems can also contain _differential program constants_ (usually named c) which range over arbitrary _systems_ of equations and can be instantiated by substitution. This is primarily used to define axioms which work for systems of any size. e.g. [c& P]P says that the domain constraint holds after an ODE no matter what ODE it is.
+ 
+* {HP} Curly brackets are the parentheses for programs, by analogy with Algol-like languages (or "C" and "Java" as the kids say nowadays). You'll notice that the above ODE system uses brackets. To ensure correct parsing, ODE systems often need brackets around them. It will serve you well to make that a habit.
+
+**Examples:**
+Three choices, each is two assignments:
+  {x:= 0; y := 0;}
+++{x:= 0; y :=*;}
+++{x:= *; y :=*;}
+
+Composition of two choice operators, each chooses between two assignments:
+{x := 0 ++ x := 1}{y := 0 ++ y := 1}
+
+Sequential composition of two ODEs
+{x' = 1}{y' = 2}
+
+System of two ODEs
+{x' = 1, y' = 2}
+
+Assignment, then ODE, then assignment
+ t := 0; {t' = 1 & t < 5} x := t^2;
+
+# Syntax for Model Files
+
+When we want to prove a model in KeYmaera X, we first have to write it as a .kyx file.
+A .kyx file has three parts:
+
+* Functions (optional): This includes all functions and constants used in them model.
+  Most simple models don't need any functions (and only a few interpreted functions are supported).
+  Therefore the main purpose of the Functions part is to express constants: values that are arbitrary
+  but should never change throughout the execution of your model.
+  Example:
+
+  Functions.
+    R A.
+    R B.
+    R (R, R) max. 
+  End.
+
+  R is the name for the type of real numbers. All constants and variables in KeYmaeraX are real numbers, but for
+  functions we can use the above syntax to express the number of arguments (two for max).
+
+* ProgramVariables specifies all the mutable variables in the model:
+
+  Example:
+  ProgramVariables.
+    R x.
+    R v.
+    R a.
+  End.
+
+* Problem specifies the formula you want to prove.
+ 
+  Example:
+  Problem.
+    x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
+  End.
+
+Putting the sections together, a complete model might look like:
+  Functions.
+    R A.
+    R B.
+  End.
+  ProgramVariables.
+    R x.
+    R v.
+    R a.
+  End.
+  Problem.
+    x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
+  End.
+
+# Syntax for Tactics (Bellerophon)
+In KeYmaera X, we can write programs to do proofs for us, called tactics.
+KeYmaera X will also generate a tactic for you any time you do a proof step,
+so for beginners we recommend reading and copy/pasting tactics produced by 
+KeYmaera X before writing your own.
+
+Syntax for tactics:
+  TAC ::= builtin(ARGS) | TAC; TAC | "TAC | TAC" | ?TAC
+       | (TAC)* | <(TAC, ..., TAC) | nil 
+* builtin(ARGS)
+  Builtin tactics do all the hard work, the other kinds of tactics just combine
+  builtin tactics. These include all the sequent calculus and hybrid program rules.
+  Some builtin tactics, such as master and QE, work on the entire sequent and so don't
+  need any arguments.
+
+  Most builtins take exactly one argument telling you what formula to use it on.
+  Conclusions are positive numbers, starting with 1. Assumptions are negative numbers,
+  starting with -1. If you want to work on a subformula, you can use dot notation to specify
+  the subformula. for example if you have ((A & B) -> C) as formula 1, then 1.0 is (A & B), 1.0.0 is A,
+  1.0.1 is b and 1.1 is C
+
+  A few tactics like allL and loop take a term or formula as an argument. When you pass a formula or term
+  to a tactic as an argument, you enclose it in curly braces with backticks, e.g. we could call loop like
+  loop({`x > 0`}, 1)
+* TAC1; TAC2  Runs TAC1 first and then TAC2, but only if TAC1 succeeds
+
+* TAC1 | TAC2 Runs TAC1 first and if it fails, it tries TAC2 instead.
+  This is really useful when you want to write some reusable proof search program
+  (e.g. your own custom version of master), but is less often used if you're just
+  trying to do one specific proof about one specific model.
+
+* ?TAC tries running TAC, and if TAC fails, it ignores the failure and succeeds but does nothing.
+  This is useful in search programs if there's some step that might not work all the time.
+
+* (TAC)* runs TAC over and over again until it can't run TAC any more. 
+  This is useful when writing proof search programs and also useful 
+  for repeating simple repetitive proof steps. 
+  For example, if you have a bunch of &s in your assumptions that you 
+  want to break apart, you could do something like (andL('L)*)
+ 
+* <(TAC1, ..., TACN)  Runs each tactic TAC_i on the i'th subgoal.
+  It fails immediately if there are not exactly i subgoals.
+  You will typically see this immediately after some tactic that causes the
+  proof to branch, such as andR or orL --- most tactics assume they are working
+  on an individual subgoal and so will not work after an andR or orL without branching.
+  
+* nil  nil is a builtin tactic that does absolutely nothing, but succeeds.
+  This is used a lot in the tactics autogenerated by KeYmaera X any time the syntax
+  says it has to write down a tactic but it doesn't want to do anything.
+  For example if you call a branching tactic but only do work on the first branch, the remaining
+  branches will have the nil tactic.
