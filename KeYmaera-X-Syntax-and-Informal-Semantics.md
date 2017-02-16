@@ -36,8 +36,8 @@ TERM ::= x  | r | TERM OP TERM | (THETA)' | f(args)
   * division /. Any time you divide, make sure you don't divide by zero!
   * exponentiation ^. You can exponentiate arbitrary terms, with two caveats.
     If the exponent contains variables/functions, KeYmaera X is very unlikely to prove anything about it 
-    automatically. If you use fractional exponents (i.e. nth-roots), you must make sure you never use them on     
-    negative numbers! 
+    automatically. If you use fractional exponents (e.g. if you take a square root x^(1/2)), 
+    you must make sure you never use them on negative numbers! 
 
 * Differential terms (TERM)' are the derivative of TERM.
   What does this actually mean (what are the semantics)? 
