@@ -4,6 +4,10 @@ Other useful wiki articles:
 * [How to Add Tests](https://github.com/LS-Lab/KeYmaeraX-release/wiki/How-to-Add-Tests)
 * [Additional Development Environment Advice](https://github.com/LS-Lab/KeYmaeraX-release/wiki/Development-Environment-Setup)
 
+Other useful resources:
+* [KeYmaera X API Documentation](http://www.ls.cs.cmu.edu/KeYmaeraX/scaladoc/#package)
+* [Scala Documentation, including Scala tutorials](https://www.scala-lang.org/documentation/)
+
 # Core Data Structures
 No matter what kind of project you're doing, you will inevitably have to work with hybrid programs and dL formulas (and dL terms and ODEs). These data structures are all defined in the file Expression.scala. The definitions in KeYmaera X contain some constructs that are usually not discussed in the theory. For example, DifferentialProgramConstants are variables that can be replaced with programs. Similar constructs exist for terms, formulas and ODEs as well. These advanced constructs are not needed for most tasks unless you get really deep into the internals of how the basic proof rules are implemented. It's also worth noting that the Formula datatype has a lot of different operators in it. For example, even though And can be implemented with Or and Not, it has its own constructor in the datatype. This is nice because a user can type in an intuitive-looking formula and KeYmaera X will understand and remember it, but the cost is that if you want to write a function that works for all formulas, it has to have cases for operators like -> and <-> that aren't strictly necessary in the theory.
 
