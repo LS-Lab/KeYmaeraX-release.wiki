@@ -1,10 +1,55 @@
 # How to Build
 
 1. Install the Scala Build Tool (SBT) on your system. It is available here: http://www.scala-sbt.org/
+  (Version 0.13 or greater recommended. Other versions may work).
+  If you are using IntelliJ, this comes with the Scala plugin.
+  http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html
 
-2. From the **root of the repository** (the directory containing build.sbt), run `sbt`
+2. Compile KeYmaera X with the Scala Build Tool: from the **root of the repository** (the directory containing build.sbt), run `sbt compile`
 
-3. Make sure the tests pass: `sbt test`
+3. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
+
+    `rm -rf ~/.keymaerax/cache
+    sbt "test-only edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"`
+
+4. Optional: test your installation by running the full regression test suite:
+
+    `sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest`
+
+# How to Run
+
+The web user interface of KeYmaera X can be started as follows:
+
+    sbt assembly
+    java -jar keymaerax.jar
+    open http://localhost:8090/
+
+If the jar does not start because of an error `no manifest found`, then first run `sbt clean`.
+In case of errors about `invalid or corrupt jarfile`, please update Java to a newer version.
+
+To find out how to use KeYmaera X from command line instead of the web user interface, run:
+
+    java -Xss20M -jar keymaerax.jar -help
+
+API documentation is provided at `http://keymaeraX.org/scaladoc` while local documentation will be generated in the directory `target/scala-2.11/unidoc` with:
+
+    sbt unidoc
+
+##### FAQ: Build Problems
+===================
+The build file uses default paths to the Mathematica JLink JAR for MacOS and Mathematica 10 (see file `default.properties`).
+If those are not suitable for your setup, create a file `local.properties` in the same directory as `default.properties`
+(project root) and provide the location of JLink.jar with a property
+
+    mathematica.jlink.path=YOUR_LOCAL_PATH_TO_JLINKJAR
+
+If, at any time, you run into problems during the compilation process, use `sbt clean` for a fresh start to remove stale files. If the problems persist, use `sbt clean` followed by `sbt reload`. On a few computers you may have to edit your environment variables, e.g., `~/.bashrc` or  `~/.profile` to include something like
+
+    export SBT_OPTS="-Xss20M -Xms8000M"
+
+Extended build instructions and solutions to other common sbt problems:
+
+https://github.com/LS-Lab/KeYmaeraX-Release/wiki/Building-Instructions
 
 # Running the Interpreter
 
