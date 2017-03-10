@@ -35,7 +35,40 @@ API documentation is provided at `http://keymaeraX.org/scaladoc` while local doc
 
     sbt unidoc
 
-##### FAQ: Build Problems
+# How to Test
+
+The full test suite can be run from command line, e.g., by
+
+    sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest 
+
+Selectively running individual test cases within the sbt interactive mode:
+
+    sbt
+    sbt>  test-only *USubst*
+
+Or, run on a more fine-grained level within a class use
+object MyTest extends Tag("MyTest")
+
+    object MyTest extends Tag("MyTest")
+    it should "do something useful" taggedAs(MyTest) in {....}
+    it should "do anything useful" taggedAs(MyTest) in {....}
+    it should "do more good" taggedAs(MoreTest) in {....}
+
+Then in sbt interactive mode run   
+
+    sbt>  test-only -- -n "MyTest MoreTest"
+
+To inline scala console output alongside the test suite information, first do:
+
+    sbt>  set logBuffered in Test := false
+
+IntelliJ IDEA can also run the test suite (see #IntelliJ IDEA).
+
+Further introduction to the testing framework is here:
+https://github.com/LS-Lab/KeYmaeraX-Release/wiki/How-to-Add-Tests
+http://www.scalatest.org/user_guide
+
+# FAQ: Build Problems
 ===================
 The build file uses default paths to the Mathematica JLink JAR for MacOS and Mathematica 10 (see file `default.properties`).
 If those are not suitable for your setup, create a file `local.properties` in the same directory as `default.properties`
