@@ -32,6 +32,46 @@ Fourth, create a file called `local.properties` and insert `mathematica.jlink.pa
 
 To test your installation, from the root of the repository (the directory containing build.sbt), run `sbt compile`
 
+## IntelliJ IDEA Development Environment
+
+If you choose to use the IntelliJ IDEA development environment, install it:
+- Install IntelliJ IDEA
+- Install the Scala plugin for IntelliJ (the IntelliJ installer will ask you if you want to do this)
+
+Project Setup
+- Make sure you have defined the JLINK_JAR_LOCATION environment variable (see FAQ).
+- Create a new Scala project, backed by SBT
+- Select a JDK as your project SDK, add a new one if not previously added
+- Check `update automatically` (not checked by default), so that updates to build.sbt are reflected automatically in the project. You may also want to check the "Download and compile sources" options.
+- If the bundled version of sbt is not working for you, you can specify your own version here.
+
+Create a new run configuration of type Application for the KeYmaera X Web UI.
+- Main class: `edu.cmu.cs.ls.keymaerax.hydra.NonSSLBoot`
+- Set the working directory to the project path
+- Use the classpath of your project module
+- Check "Single instance only"
+- Make sure the JVM option `-Xss20M` is included in the run configuration.
+
+Test Cases:
+- Right click on project folder `keymaerax-webui/src/test` to mark this directory as Test Sources Root.
+- Make sure the JVM option `-Xss20M` is included in the run configuration.
+- Right click on the test folder to run all its ScalaTests.
+
+Tagged Test Suite:
+Run Configurations Drop-down in Toolbar
+ -> Edit Configurations
+ -> Add Configuration (ScalaTest)
+ -> Select "All in package" for Test Kind
+ -> Under "Test options" enter:
+      `-n edu.cmu.cs.ls.keymaerax.tags.CheckinTest -n edu.cmu.cs.ls.keymaerax.tags.SummaryTest -l edu.cmu.cs.ls.keymaerax.tags.ObsoleteTest`
+      (or any other string from `TestTags.scala`)
+ -> Select "keymaerax" as SDK and classpath of module
+ -> Apply/OK
+
+##### IntelliJ FAQ
+============
+If, at any time, you run into problems during the compilation process in IntelliJ, check the `File->Project Structure->Modules->core->Dependencies` to make sure the appropriate files such as `SBT: unmanaged-jars` are checked. This is necessary for IntelliJ to find JLink.jar. IntelliJ keeps forgetting about it, so you may have to check repeatedly. If the problems persist, do `File->Invalidate Caches / Restart`.
+
 
 # Common Errors
 
