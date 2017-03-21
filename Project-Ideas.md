@@ -23,6 +23,7 @@ Modeling + Proving Projects:
 * Use dL to solve the [duck and fox interview question](http://www.mytechinterviews.com/the-fox-and-the-duck).
 * The [Knight Rider signature move](http://www.youtube.com/watch?v=dYlstdCWzCY).
 * Extend the later labs in significant ways, e.g. by adding noisy sensors, extra obstacles, better distance measures, etc.
+* Improvements to the integrator ([existing source code](https://github.com/LS-Lab/KeYmaeraX-release/blob/master/keymaerax-core/src/main/scala/edu/cmu/cs/ls/keymaerax/btactics/Integrator.scala))
 
 Theory Projects:
 * dL is just one of many so-called _dynamic logics_, all of which use a box modality [a] to reason about different kinds of programs. Explore other varieties of dynamic logic, or design a new dynamic logic to model your favorite kind of program or even program-like models of things that aren't programs (e.g. biological models)
