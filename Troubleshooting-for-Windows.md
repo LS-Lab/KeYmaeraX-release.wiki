@@ -1,0 +1,1 @@
+If KeYmaera X crashes on Windows inside the JLink interface (used to communicate with Mathematica), a potential remedy is to turn off Windows Firewall.
