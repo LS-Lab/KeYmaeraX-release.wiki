@@ -1,3 +1,13 @@
+# Prerequisites
+
+Mathematica JLink is required for building KeYmaera X.
+
+The build file uses default paths to the Mathematica JLink JAR that come with Mathematica on MacOS and Mathematica 10 (see file `default.properties`).
+If those are not suitable for your setup, create a file `local.properties` in the same directory as `default.properties`
+(project root) and provide the location of JLink.jar with a property
+
+    mathematica.jlink.path=YOUR_LOCAL_PATH_TO_JLINKJAR
+
 # How to Build
 
 1. Install the Scala Build Tool (SBT) on your system. It is available here: http://www.scala-sbt.org/
@@ -69,12 +79,6 @@ https://github.com/LS-Lab/KeYmaeraX-Release/wiki/How-to-Add-Tests
 http://www.scalatest.org/user_guide
 
 # FAQ: Build Problems
-===================
-The build file uses default paths to the Mathematica JLink JAR for MacOS and Mathematica 10 (see file `default.properties`).
-If those are not suitable for your setup, create a file `local.properties` in the same directory as `default.properties`
-(project root) and provide the location of JLink.jar with a property
-
-    mathematica.jlink.path=YOUR_LOCAL_PATH_TO_JLINKJAR
 
 If, at any time, you run into problems during the compilation process, use `sbt clean` for a fresh start to remove stale files. If the problems persist, use `sbt clean` followed by `sbt reload`. On a few computers you may have to edit your environment variables, e.g., `~/.bashrc` or  `~/.profile` to include something like
 
