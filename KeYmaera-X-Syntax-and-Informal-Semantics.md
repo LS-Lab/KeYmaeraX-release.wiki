@@ -217,39 +217,51 @@ Assignment, then ODE, then assignment
 When we want to prove a model in KeYmaera X, we first have to write it as a .kyx file.
 A .kyx file has three parts:
 
-* Functions (optional): This includes all functions and constants used in them model.
+* Definitions (optional): This includes constants, functions, predicates, and program abbreviations used in the model.
   Most simple models don't need any functions (and only a few interpreted functions are supported).
-  Therefore the main purpose of the Functions part is to express constants: values that are arbitrary
+  Therefore the main purpose of the `Definitions` part is to express constants: values that are arbitrary
   but should never change throughout the execution of your model.
+  
   Example:
 
-  Functions.
+  ```
+  Definitions.
     R A.
     R B.
-    R (R, R) max. 
+    R (R, R) max.                 /* Interpreted function, supported: abs(R), min(R,R), max(R,R) */
+    R succ(R x) = ( x+1 ).        /* Function abbreviation succ will be expanded, succ(x) to x+1 and succ(z) to z+1 */
+    B gt(R x, R y) <-> ( x>y ).   /* Predicate abbreviation gt will be expanded, gt(x,y) to x>y, gt(a,b) to a>b */
+    HP inc ::= { x:=x+1; }.       /* Program abbreviation inc will be expanded to x:=x+1 everywhere in the model */
   End.
+  ```
 
-  R is the name for the type of real numbers. All constants and variables in KeYmaeraX are real numbers, but for
-  functions we can use the above syntax to express the number of arguments (two for max).
+  `R` is the name for the type of real numbers. All constants and variables in KeYmaeraX are real numbers, but for
+  functions we can use the above syntax to express the number of arguments (two for max). `B` is the name for the type of 
+  boolean predicates, `HP` the type of hybrid programs.
 
 * ProgramVariables specifies all the mutable variables in the model:
 
   Example:
+  ```
   ProgramVariables.
     R x.
     R v.
     R a.
   End.
+  ```
 
 * Problem specifies the formula you want to prove.
  
   Example:
+  ```
   Problem.
     x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
   End.
+  ```
 
 Putting the sections together, a complete model might look like:
-  Functions.
+  ```
+  Definitions.
     R A.
     R B.
   End.
@@ -261,6 +273,7 @@ Putting the sections together, a complete model might look like:
   Problem.
     x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
   End.
+  ```
 
 # Syntax for Tactics (Bellerophon)
 In KeYmaera X, we can write programs to do proofs for us, called tactics.
