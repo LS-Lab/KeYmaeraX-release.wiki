@@ -306,6 +306,37 @@ Problem.
 End.
 ```
 
+## Design Annotations in the Model File
+
+Additional design insight, such as loop invariants and differential invariants, can be annotated in the model with `@invariant` annotations.
+
+```
+  Definitions.
+    R A.
+    R B.
+  End.
+
+  ProgramVariables.
+    R x.
+    R v.
+    R a.
+  End.
+
+  Problem.
+    x = 0 & A > 0 & B > 0 -> 
+    [{
+       {a := A; ++ a := B;}
+       {
+        {x' = v, v' = a}
+         @invariant(v>=old(v), x>=old(x))
+       }
+     }*@invariant(x>=0)
+    ]x >= 0
+  End.
+```
+
+The reserved function `old(x)` refers to the initial value of `x` at the start of the ODE.
+
 # Syntax for Tactics (Bellerophon)
 In KeYmaera X, we can write programs to do proofs for us, called tactics.
 KeYmaera X will also generate a tactic for you any time you do a proof step,
