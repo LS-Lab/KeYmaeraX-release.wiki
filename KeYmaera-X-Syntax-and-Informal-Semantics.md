@@ -271,15 +271,40 @@ Putting the sections together, a complete model might look like:
     R A.
     R B.
   End.
+
   ProgramVariables.
     R x.
     R v.
     R a.
   End.
+
   Problem.
     x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
   End.
   ```
+
+Using abbreviations, the above example can be rephrased like:
+```
+Definitions.
+  R A.
+  R B.
+  R low() = ( 0 ).
+  B init(R x) <-> ( x = low() & A > 0 & B > 0 ).
+  B safe(R x) <-> ( x >= low() ).
+  HP ctrl   ::= { a := A; ++ a := B; }.
+  HP motion ::= { {x' = v, v' = a} }.
+End.
+
+ProgramVariables.
+    R x.
+    R v.
+    R a.
+  End.
+
+Problem.
+  init(x) -> [ctrl;motion;]safe(x)
+End.
+```
 
 # Syntax for Tactics (Bellerophon)
 In KeYmaera X, we can write programs to do proofs for us, called tactics.
