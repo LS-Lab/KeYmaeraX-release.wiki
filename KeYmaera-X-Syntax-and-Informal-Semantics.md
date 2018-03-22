@@ -202,12 +202,12 @@ HP ::=
 **Examples:**
 Three choices, each is two assignments:
 ```
-  {x:= 0; y := 0;}
-++{x:= 0; y :=*;}
-++{x:= *; y :=*;}
+  {x := 0; y := 0;}
+++{x := 0; y :=*;}
+++{x := *; y :=*;}
 ```
 Composition of two choice operators, each chooses between two assignments:
-`{x := 0 ++ x := 1}{y := 0 ++ y := 1}`
+`{x := 0; ++ x := 1;}{y := 0; ++ y := 1;}`
 
 Sequential composition of two ODEs
 `{x' = 1}{y' = 2}`
