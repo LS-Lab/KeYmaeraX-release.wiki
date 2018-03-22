@@ -326,10 +326,7 @@ Additional design insight, such as loop invariants and differential invariants, 
     x = 0 & A > 0 & B > 0 -> 
     [{
        {a := A; ++ a := B;}
-       {
-        {x' = v, v' = a}
-         @invariant(v>=old(v), x>=old(x))
-       }
+       { {x' = v, v' = a} @invariant(v>=old(v), x>=old(x)) }
      }*@invariant(x>=0)
     ]x >= 0
   End.
