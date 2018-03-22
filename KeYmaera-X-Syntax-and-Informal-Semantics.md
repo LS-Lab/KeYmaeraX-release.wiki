@@ -2,6 +2,42 @@
 KeYmaera X uses a slightly different syntax for dL from the presentation given in lectures and papers.
 This is in order to more closely match the syntax used by common programming languages and make it easier to parse. As usual, the syntax is divided into terms, formulas, and hybrid programs.
 
+## Syntax by Example
+
+The KeYmaera X syntax for basic formulas in real arithmetic, such as 
+```
+x > 1/2 & y >= 0 -> x+y > 1/2
+``` 
+allows for 
+* real-valued variables such as `x` and `y`, 
+* number literals such as `1` (decimal numbers such as `0.5` are syntactic sugar and translated by the parser to rationals like `1/2`), 
+* arithmetic operations such as sum `x+y` and division `1/2` with the usual operator precedence, 
+* comparisons such as greater `>` and greater-or-equal `>=`, and 
+* connectives such as conjunction `&` and implication `->`. 
+  > Note that conjunction `&` binds strongest, disjunction `|` next, implication `->` and bi-implication `<->` bind weakest. So, `x>1/2 & y>=0 -> x+y>1/2` is equivalent to `(x>1/2 & y>=0) -> x+y>1/2`, but not to `x>1/2 & (y>=0 -> x+y>1/2)`.
+
+Formulas about the behavior of hybrid programs are expressed with modal operators `[]` and `<>` 
+
+```
+x>0 -> [{ x := x+1; ++ y := *; ?y>=0; x := x+y; }*]x>0
+```
+with  programs 
+* Assignment such as `x := x+1;` which sets the value of `x` to the value of the term `x+1`, so increments `x` by `1`
+* Nondeterministic assignment such as `y := *;`, which sets the value of `y` to any real value
+* Tests such as `?y>=0;`, which succeeds when formula `y>=0` is true and fails otherwise, so here tests that the nondeterministically chosen value of `y` is non-negative
+* Sequential composition `a; b` which executes a hybrid program `a` and if `a` succeeds then executes hybrid program `b` on the result of `a`.
+* Nondeterministic choice `a ++ b` which executes either hybrid program `a` or hybrid program `b`.
+  > Note that sequential composition `;` binds stronger than nondeterministic choice `++`, so `x:=1;y:=x; ++ y:=-x;` is the same program as `{x:=1;y:=x;} ++ y:=-x;}`, but different from `x:=1; {y:=x; ++ y:=-x;}`.
+
+Additionally to the traditional discrete program operators illustrated above, hybrid programs can mention differential equations as follows.
+
+```
+x>2 -> [{ y := *; {x'=y, y'=2 & x>1} }*]x>0
+```
+* Primes such as `x'` denote the derivative of `x` with respect to time.
+* The differential equation system `x'=y, y'=2 & x>0` consists of two simultaneously evolving differential equations `x'=y` where `x` evolves with slope `y`, and `y'=2` expresses that `y` evolves with constant slope `2`.
+* The evolution domain constraint `x>1` separated from the differential equations with `&` expresses that all continuous behavior described by the differential equations stays inside the region `x>1`, so the evolution stops anytime before `x>1` becomes false.
+
 ## Term Syntax
 Formally, the term syntax is
 
