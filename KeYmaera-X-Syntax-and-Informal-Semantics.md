@@ -336,7 +336,7 @@ The reserved function `old(x)` refers to the initial value of `x` at the start o
 
 ## Multiple Entries in a Model File
 
-KeYmaera X files can have multiple named entries.
+KeYmaera X files can have multiple named entries, each with (optional) tactics to prove the entry.
 
 ```
 ArchiveEntry "Increment in a loop".
@@ -349,6 +349,10 @@ Problem.
   x>0 -> [{x:=x+1;}*@invariant(x>0)]x>0
 End.
 
+Tactic "Automated proof".
+  master; done
+End.
+
 End.
 
 ArchiveEntry "Continuously evolve forward".
@@ -359,6 +363,22 @@ End.
 
 Problem.
   x>0 -> [{x'=1}]x>0
+End.
+
+Tactic "Automated proof".
+  master; done
+End.
+
+Tactic "Manual proof with solve".
+  implyR(1); solve(1); QE; done
+End.
+
+Tactic "Manual proof with differential invariant".
+  implyR(1); dC({`x>=old(x)`},1); <(
+    dW(1); QE; done
+    ,
+    dI(1); done
+  )
 End.
 
 End.
