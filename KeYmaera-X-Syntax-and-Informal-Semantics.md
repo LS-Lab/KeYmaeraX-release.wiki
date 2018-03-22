@@ -197,7 +197,7 @@ HP ::=
   (Advanced Material)
   ODE systems can also contain _differential program constants_ (usually named c) which range over arbitrary _systems_ of equations and can be instantiated by substitution. This is primarily used to define axioms which work for systems of any size. e.g. `[c & P]P` says that the domain constraint holds after an ODE no matter what ODE it is.
  
-* {HP} Curly brackets are the parentheses for programs, by analogy with Algol-like languages (or "C" and "Java" as the kids say nowadays). You'll notice that the above ODE system uses brackets. To ensure correct parsing, ODE systems often need brackets around them. It will serve you well to make that a habit.
+* `{HP}` Curly brackets are the parentheses for programs, by analogy with Algol-like languages (or "C" and "Java" as the kids say nowadays). You'll notice that the above ODE system uses brackets. To ensure correct parsing, ODE systems often need brackets around them. It will serve you well to make that a habit.
 
 **Examples:**
 Three choices, each is two assignments:
