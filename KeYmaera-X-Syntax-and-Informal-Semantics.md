@@ -334,6 +334,36 @@ Additional design insight, such as loop invariants and differential invariants, 
 
 The reserved function `old(x)` refers to the initial value of `x` at the start of the ODE.
 
+## Multiple Entries in a Model File
+
+KeYmaera X files can have multiple named entries.
+
+```
+ArchiveEntry "Increment in a loop".
+
+ProgramVariables.
+  R x.
+End.
+
+Problem.
+  x>0 -> [{x:=x+1;}*@invariant(x>0)]x>0
+End.
+
+End.
+
+ArchiveEntry "Continuously evolve forward".
+
+ProgramVariables.
+  R x.
+End.
+
+Problem.
+  x>0 -> [{x'=1}]x>0
+End.
+
+End.
+```
+
 # Syntax for Tactics (Bellerophon)
 In KeYmaera X, we can write programs to do proofs for us, called tactics.
 KeYmaera X will also generate a tactic for you any time you do a proof step,
