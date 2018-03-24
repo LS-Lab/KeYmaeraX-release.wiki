@@ -55,11 +55,11 @@ Formally, the term syntax is
     So in short, use x if you need to overwrite a variable, x() if you don't.
     Even if you don't need to use substitution, this is a good way to tell the reader the value won't change.
 
-    **Exercise** Is the following formula valid? Why so? _exists x. x() > 0_
+    **Exercise** Does there exist an `x` such that `x()>0`: `exists x. x() > 0`. Or in other words, is the formula valid? Why so? 
 
-* r \in Q is a literal constant. 
+* `r` &isin; Q is a literal constant. 
   Examples are 0, 1., and 3.1415.
-  r must be a rational, so 2/3 is okay but pi and sqrt(2) are not.
+  `r` must be a rational, so 2/3 is okay but pi and sqrt(2) are not.
   You could think of these as interpreted constant symbols: 
   each number always has the same interpretation: itself
 
@@ -72,7 +72,7 @@ Formally, the term syntax is
   * division `/`. Any time you divide, make sure you don't divide by zero!
   * exponentiation `^`. You can exponentiate arbitrary terms, with two caveats.
     If the exponent contains variables/functions, KeYmaera X is very unlikely to prove anything about it 
-    automatically. If you use fractional exponents (e.g. if you take a square root x^(1/2)), 
+    automatically. If you use fractional exponents (e.g. if you take a square root `x^(1/2)`), 
     you must make sure you never use them on negative numbers! 
 
 * Differential terms `(TERM)'` are the derivative of `TERM`.
@@ -92,7 +92,7 @@ Formally, the term syntax is
   For complex terms, sometimes parentheses help readability if the term already parses correctly but it's  
   not obvious to the reader. Just don't go overboard and put them everywhere :-) 
 
-* `f(args)` is a _function_, applied to the arguments **args**. 
+* `f(args)` is a _function_, applied to the arguments _args_. 
 
 Functions come in a few flavors:
 1 _Interpreted_ functions are functions that mean something special.
@@ -101,23 +101,23 @@ Functions come in a few flavors:
    These functions can be useful for advanced proofs. They are generally not needed in simple
    proofs such as course labs.
 2 (Advanced material) _Uninterpreted_ functions are functions that don't mean anything specific.
-   All other functions are in this category, e.g. f(x), g(y), reticulate(spline).
-   Because we don't know what function it is, when we prove something about f(x), we're
-   proving that it's true **no matter** what f is, so the proof can't assume anything about f.
+   All other functions are in this category, e.g. `f(x)`, `g(y)`, `reticulate(spline)`.
+   Because we don't know what function it is, when we prove something about `f(x)`, we're
+   proving that it's true **no matter** what `f` is, so the proof can't assume anything about `f`.
    Uninterpreted functions should not come up when proving things about a specific model,
    but if you ever try to prove your own axioms or proof rules, they can be useful.
    Within uninterpreted functions there is another class special enough to deserve its own mention.
-3  (Advanced material) _Constant symbols_ (e.g f(), c()) are uninterpreted function symbols with no arguments.
+3  (Advanced material) _Constant symbols_ (e.g `f()`, `c()`) are uninterpreted function symbols with no arguments.
    These stand for unknown real numbers (i.e. they are always universally quantified).
    Use these in your models for values that should never change.
    They will also be introduced sometimes when you run a proof step in KeYmaera X.
 
-   **Exercise:** Are these formulas valid? 
-   * `max(x(), y()) = x() | max(x(), y()) = y()`
-   * `(e()^x())' = (e()^x())`
-   * `cos(x())^2 + sin(x())^2 = 1`
-   * `i()^2 = -1`
-   * `E() = m()*c()^2`
+   **Exercise:**
+   * Is the maximum of two values `x()`,`y()` equal to `x()` or equal to `y()` in all states? `max(x(), y()) = x() | max(x(), y()) = y()`
+   * Is the derivative of `e()^x()` equal to itself in all states according to the interpreted functions known to KeYmaera X? `(e()^x())' = (e()^x())`
+   * Is the Pythagorean identity `cos(x())^2 + sin(x())^2 = 1` true in all states? Is it true in all states according to the interpreted functions known to KeYmaera X?
+   * Is the following formula true in all states (valid)? Is it satisfiable in some states? `i()^2 = -1`
+   * Is `E()` equal to `m()*c()^2` in all states? Is it satisfiable in some states? `E() = m()*c()^2`
 
 ## Formula Syntax
 Formally, the formula syntax is
@@ -157,16 +157,16 @@ FORMULA ::=
 
 (Advanced Material)
 * `p(args)` is an uninterpreted predicate symbol: a predicate (i.e. boolean-valued function) 
-  that depends only on the real-valued arguments "args". 
-  Unlike with functions, there are no interpreted predicate symbols, though "true" and "false" could be 
-  understood as nullary predicate symbols and the comparison operators <, <=, =, >=, > can be understood as
+  that depends only on the real-valued arguments _args_. 
+  Unlike with functions, there are no interpreted predicate symbols, though `true` and `false` could be 
+  understood as nullary predicate symbols and the comparison operators `<`, `<=`, `=`, `>=`, `>` can be understood as
   binary predicate symbols. Predicate symbols only take reals as arguments.
 
 * `C(FORMULA)` is a unary predicational symbol (also known as a quantifier symbol).
   Unlike a predicate symbol, it takes a formula as an argument.
   It is best understood as a function from formulas to booleans, not from booleans to booleans.
   Why is that, you ask? A function from booleans to booleans would only be allowed to see the
-  value of FORMULA in the current state, but predicationals have the magic power of looking at other states
+  value of `FORMULA` in the current state, but predicationals have the magic power of looking at other states
   by inserting quantifiers around the formula.
   For example, the following is a valid proof:
 
@@ -178,7 +178,7 @@ FORMULA ::=
     ------------------------------------------------------------------------
     (\forall x \exists y y^2 > x^2) <-> (\forall x \exists y abs(y) > abs(x))
     ```
-Where here C(p()) = \forall x \exists y p()
+Where here `C(p()) = \forall x \exists y p()`
 
 ## Hybrid Program Syntax
 Formally, a hybrid program is:
