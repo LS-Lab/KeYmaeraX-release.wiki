@@ -206,7 +206,7 @@ HP ::=
 * Tests `?FORMULA` fail if `FORMULA` is false, else do nothing. `FORMULA` can be any formula, but is most often first-   
   order logic (usually doesn't contain programs).
 
-* Sequential Composition `HP1 HP2` runs `HP1` then runs `HP2` in the resulting state.
+* Sequential Composition `HP HP` of two programs `HP1 HP2` runs `HP1` then runs `HP2` in the resulting state.
   Note this is different from the lecture/paper presentation, where this would be `HP1; HP2`.
   Instead `;` is a _terminator_ in the KeYmaera X presentation, appearing after every assignment and test.
 
@@ -214,12 +214,12 @@ HP ::=
   The reason for going into all this detail is to make you less confused if you're having trouble
   writing a model that parses. See the examples/exercises after this section for more help.
 
-* Nondeterministic Choice `HP1 ++ HP2` nondeterminstically chooses to run either `HP1` or `HP2`.
+* Nondeterministic Choice `HP ++ HP` of two programs `HP1 ++ HP2` nondeterminstically chooses to run either `HP1` or `HP2`.
 
 * Nondeterministic Iteration `HP*` nondeterministically runs HP any finite number of times (including 0).
 
 * ODE Evolution `x' = TERM, .... & FORMULA` evolves the system of differential equations consisting of all the 
-  `x' = TERM` for a nondeterministic length of time, so long as `FORMULA` holds true everywhere throughout the   
+  `x' = TERM` for a nondeterministic length of time (including 0), so long as `FORMULA` holds true everywhere throughout the   
   evolution. Note that there is no semicolon.
 
   If you want two domain constraints, you just make `FORMULA` a conjunction. 
@@ -228,7 +228,7 @@ HP ::=
 
   e.g. `{x' = v, v' = a & v >= 0 & x >= 0}` parses as `{x' = v, v' = a & (v >= 0 & x >= 0)}`
 
-  The the domain (and ampersand) is omitted it is implied to be "true"
+  When the domain (and ampersand) is omitted it is implied to be `true`
 
   (Advanced Material)
   ODE systems can also contain _differential program constants_ (usually named c) which range over arbitrary _systems_ of equations and can be instantiated by substitution. This is primarily used to define axioms which work for systems of any size. e.g. `[c & P]P` says that the domain constraint holds after an ODE no matter what ODE it is.
