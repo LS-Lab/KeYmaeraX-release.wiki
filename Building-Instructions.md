@@ -51,6 +51,10 @@ The full test suite can be run from command line, e.g., by
 
     sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest 
 
+A quicker smoke test suite can be run from command line, e.g., by
+
+    sbt "test-only -- -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest -l edu.cmu.cs.ls.keymaerax.tags.SlowTest"
+
 Selectively running individual test cases within the sbt interactive mode:
 
     sbt
