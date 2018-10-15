@@ -267,28 +267,28 @@ A .kyx file has three parts:
   Example:
 
   ```
-  Definitions.
-    R A.
-    R B.
-    R (R, R) max.                 /* Interpreted function, supported: abs(R), min(R,R), max(R,R) */
-    R succ(R x) = ( x+1 ).        /* Function abbreviation succ will be expanded, succ(x) to x+1 and succ(z) to z+1 */
-    B gt(R x, R y) <-> ( x>y ).   /* Predicate abbreviation gt will be expanded, gt(x,y) to x>y, gt(a,b) to a>b */
-    HP inc ::= { x:=x+1; }.       /* Program abbreviation inc will be expanded to x:=x+1 everywhere in the model */
+  Definitions
+    /* Builtin interpreted functions need no definition, supported: abs(Real), min(Real,Real), max(Real,Real) */
+    Real A;
+    Real B;
+    Real succ(Real x) = ( x+1 );      /* Function abbreviation succ will be expanded, succ(x) to x+1 and succ(z) to z+1 */
+    Bool gt(Real x, Real y) <-> ( x>y );  /* Predicate abbreviation gt will be expanded, gt(x,y) to x>y, gt(a,b) to a>b */
+    HP inc ::= { x:=x+1; };               /* Program abbreviation inc will be expanded to x:=x+1 everywhere in the model */
   End.
   ```
 
-  `R` is the name for the type of real numbers. All constants and variables in KeYmaeraX are real numbers, but for
-  functions we can use the above syntax to express the number of arguments (two for max). `B` is the name for the type of 
+  `Real` is the name for the type of real numbers. All constants and variables in KeYmaeraX are real numbers, but for
+  functions we can use the above syntax to express the number of arguments (two for max). `Bool` is the name for the type of 
   boolean predicates, `HP` the type of hybrid programs.
 
 * ProgramVariables specifies all the mutable variables in the model:
 
   Example:
   ```
-  ProgramVariables.
-    R x.
-    R v.
-    R a.
+  ProgramVariables
+    Real x;
+    Real v;
+    Real a;
   End.
   ```
 
@@ -296,48 +296,48 @@ A .kyx file has three parts:
  
   Example:
   ```
-  Problem.
+  Problem
     x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
   End.
   ```
 
 Putting the sections together, a complete model might look like:
   ```
-  Definitions.
-    R A.
-    R B.
+  Definitions
+    Real A;
+    Real B;
   End.
 
-  ProgramVariables.
-    R x.
-    R v.
-    R a.
+  ProgramVariables
+    Real x;
+    Real v;
+    Real a;
   End.
 
-  Problem.
+  Problem
     x = 0 & A > 0 & B > 0 -> [{a := A; ++ a := B;}{x' = v, v' = a}]x >= 0
   End.
   ```
 
 Using abbreviations, the above example can be rephrased like:
 ```
-Definitions.
-  R A.
-  R B.
-  R low() = ( 0 ).
-  B init(R x) <-> ( x = low() & A > 0 & B > 0 ).
-  B safe(R x) <-> ( x >= low() ).
-  HP ctrl   ::= { a := A; ++ a := B; }.
-  HP motion ::= { {x' = v, v' = a} }.
+Definitions
+  Real A;
+  Real B;
+  Real low() = ( 0 );
+  Bool init(Real x) <-> ( x = low() & A > 0 & B > 0 );
+  Bool safe(Real x) <-> ( x >= low() );
+  HP ctrl   ::= { a := A; ++ a := B; };
+  HP motion ::= { {x' = v, v' = a} };
 End.
 
-ProgramVariables.
-    R x.
-    R v.
-    R a.
+ProgramVariables
+    Real x;
+    Real v;
+    Real a;
   End.
 
-Problem.
+Problem
   init(x) -> [ctrl;motion;]safe(x)
 End.
 ```
@@ -347,18 +347,18 @@ End.
 Additional design insight, such as loop invariants and differential invariants, can be annotated in the model with `@invariant` annotations.
 
 ```
-  Definitions.
-    R A.
-    R B.
+  Definitions
+    Real A;
+    Real B;
   End.
 
-  ProgramVariables.
-    R x.
-    R v.
-    R a.
+  ProgramVariables
+    Real x;
+    Real v;
+    Real a;
   End.
 
-  Problem.
+  Problem
     x = 0 & A > 0 & B > 0 -> 
     [{
        {a := A; ++ a := B;}
@@ -375,41 +375,41 @@ The reserved function `old(x)` refers to the initial value of `x` at the start o
 KeYmaera X files can have multiple named entries, each with (optional) tactics to prove the entry.
 
 ```
-ArchiveEntry "Increment in a loop".
+ArchiveEntry "Increment in a loop"
 
-ProgramVariables.
-  R x.
+ProgramVariables
+  Real x;
 End.
 
-Problem.
+Problem
   x>0 -> [{x:=x+1;}*@invariant(x>0)]x>0
 End.
 
-Tactic "Automated proof".
+Tactic "Automated proof"
   master; done
 End.
 
 End.
 
-ArchiveEntry "Continuously evolve forward".
+ArchiveEntry "Continuously evolve forward"
 
-ProgramVariables.
-  R x.
+ProgramVariables
+  Real x;
 End.
 
-Problem.
+Problem
   x>0 -> [{x'=1}]x>0
 End.
 
-Tactic "Automated proof".
+Tactic "Automated proof"
   master; done
 End.
 
-Tactic "Manual proof with solve".
+Tactic "Manual proof with solve"
   implyR(1); solve(1); QE; done
 End.
 
-Tactic "Manual proof with differential invariant".
+Tactic "Manual proof with differential invariant"
   implyR(1); dC({`x>=old(x)`},1); <(
     dW(1); QE; done
     ,
