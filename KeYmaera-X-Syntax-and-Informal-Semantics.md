@@ -39,7 +39,7 @@ x>2 -> [{ y := *; {x'=y, y'=2 & x>1} }*]x>0
 * The evolution domain constraint `x>1` separated from the differential equations with `&` expresses that all continuous behavior described by the differential equations stays inside the region `x>1`, so the evolution stops anytime before `x>1` becomes false.
 
 ## Term Syntax
-Formally, the term syntax is
+Formally, the term syntax is the [grammar](http://keymaerax.org/doc/dL-grammar.md) summarized here:
 
 `TERM ::= x  | r | TERM OP TERM | (THETA)' | f(args)`
 
@@ -120,7 +120,7 @@ Functions come in a few flavors:
    * Is `E()` equal to `m()*c()^2` in all states? Is it satisfiable in some states? `E() = m()*c()^2`
 
 ## Formula Syntax
-Formally, the formula syntax is in the http://keymaerax.org/doc/dL-grammar.md(grammar) summarized here:
+Formally, the formula syntax is in the [grammar](http://keymaerax.org/doc/dL-grammar.md) summarized here:
 
 ```
 FORMULA ::= 
@@ -181,7 +181,7 @@ FORMULA ::=
 Where here `C(p()) = \forall x \exists y p()`
 
 ## Hybrid Program Syntax
-Formally, a hybrid program is:
+Formally, a hybrid program is in the [grammar](http://keymaerax.org/doc/dL-grammar.md) summarized here:
 
 ```
 HP ::= 
