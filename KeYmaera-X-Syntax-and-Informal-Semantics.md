@@ -120,7 +120,7 @@ Functions come in a few flavors:
    * Is `E()` equal to `m()*c()^2` in all states? Is it satisfiable in some states? `E() = m()*c()^2`
 
 ## Formula Syntax
-Formally, the formula syntax is
+Formally, the formula syntax is in the http://keymaerax.org/doc/dL-grammar.md(grammar) summarized here:
 
 ```
 FORMULA ::= 
