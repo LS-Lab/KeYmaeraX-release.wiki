@@ -1,6 +1,6 @@
 *Welcome to the KeYmaeraX-release wiki!*
 
-For students and new users, see the https://github.com/LS-Lab/KeYmaeraX-release/wiki/User-Documentation[New User Documentation]. The topics that this Wiki discusses are organized in the table of contents on the right side of this page.
+For students and new users, see the https://github.com/LS-Lab/KeYmaeraX-release/wiki/User-Documentation[User Documentation]. The topics that this Wiki discusses are organized in the table of contents on the right side of this page.
 
 If you are interested in contributing to KeYmaera X, start with https://github.com/LS-Lab/KeYmaeraX-release/wiki/Development-Environment-Setup[Development Environment Setup] and please help us maintain important code consistency by following the https://github.com/LS-Lab/KeYmaeraX-release/blob/master/CodingConventions.txt/[Coding Conventions].
 
