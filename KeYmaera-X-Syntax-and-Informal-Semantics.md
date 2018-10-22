@@ -257,6 +257,27 @@ Assignment, then ODE, then assignment
 # Syntax for Model Files
 
 When we want to prove a model in KeYmaera X, we first have to write it as a .kyx file.
+
+```
+ARCHIVE ::= ARCHIVEENTRY+
+
+ARCHIVEENTRY ::= ENTRYKIND "STRING" (DEFINITIONS | PROGRAMVARIABLES)* PROBLEM TACTIC* End.
+
+ENTRYKIND ::= ArchiveEntry | Theorem | Lemma | Exercise
+
+DEFINITIONS ::= Definitions (FUNCDEF | PREDDEF | HPDEF)+ End.
+FUNCDEF ::= Real f(args); | Real f(args) = (TERM);
+PREDDEF ::= Bool p(args); | Bool p(args) <-> (FORMULA);
+HPDEF   ::= 'HP' prg ::= {HP};
+
+PROGRAMVARIABLES ::= ProgramVariables PROGVARLINE+ End.
+PROGVARLINE ::= Real x (, x)*;
+
+PROBLEM ::= Problem FORMULA End.
+
+TACTIC ::= Tactic "STRING" TAC End.
+```
+
 A .kyx file has three parts:
 
 * Definitions (optional): This includes constants, functions, predicates, and program abbreviations used in the model.
