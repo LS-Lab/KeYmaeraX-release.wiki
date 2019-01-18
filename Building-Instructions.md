@@ -10,19 +10,22 @@ If those are not suitable for your setup, create a file `local.properties` in th
 
 # How to Build
 
-1. Install the Scala Build Tool (SBT) on your system. It is available here: http://www.scala-sbt.org/
+1. Install Java JDK 1.8 from http://www.java.com/getjava/
+  Versions 1.9-1.10 of JDK also work but 1.8 is recommended for Scala and 1.11 is not yet supported.
+
+2. Install the Scala Build Tool (SBT) on your system. It is available here: http://www.scala-sbt.org/
   (Version 0.13 or greater recommended. Other versions may work).
   If you are using IntelliJ, this comes with the Scala plugin.
   http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html
 
-2. Compile KeYmaera X with the Scala Build Tool: from the **root of the repository** (the directory containing build.sbt), run `sbt compile`
+3. Compile KeYmaera X with the Scala Build Tool: from the **root of the repository** (the directory containing build.sbt), run `sbt compile`
 
-3. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
+4. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
 
     `rm -rf ~/.keymaerax/cache
     sbt "test-only edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"`
 
-4. Optional: test your installation by running the full regression test suite:
+5. Optional: test your installation by running the full regression test suite:
 
     `sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest`
 
@@ -30,16 +33,15 @@ If those are not suitable for your setup, create a file `local.properties` in th
 
 The web user interface of KeYmaera X can be started as follows:
 
-    sbt assembly
+    sbt clean assembly
     java -jar keymaerax.jar
-    open http://localhost:8090/
 
 If the jar does not start because of an error `no manifest found`, then first run `sbt clean`.
 In case of errors about `invalid or corrupt jarfile`, please update Java to a newer version.
 
 To find out how to use KeYmaera X from command line instead of the web user interface, run:
 
-    java -Xss20M -jar keymaerax.jar -help
+    java keymaerax.jar -help
 
 API documentation is provided at `http://keymaeraX.org/scaladoc` while local documentation will be generated in the directory `target/scala-2.11/unidoc` with:
 
