@@ -47,7 +47,7 @@ To find out how to use KeYmaera X from command line instead of the web user inte
 
     java keymaerax.jar -help
 
-API documentation is provided at `http://keymaeraX.org/scaladoc` while local documentation will be generated in the directory `target/scala-2.11/unidoc` with:
+API documentation is provided at `http://keymaeraX.org/scaladoc` while local documentation will be generated in the directory `target/scala-2.12/unidoc` with:
 
     sbt unidoc
 
@@ -106,7 +106,7 @@ Short solution:
 sbt compile;
 scala -classpath target/Scala<version>/Classes/`
 
-Explanation: SBT creates class files in target/scala<version>/classes, where <version> is the Scala version specified in build.sbt (e.g. scala-2.10). This is your classpath. Note that tests are in a different location, so you won't have tests from within the interpreter.
+Explanation: SBT creates class files in target/scala<version>/classes, where <version> is the Scala version specified in build.sbt (e.g. scala-2.12). This is your classpath. Note that tests are in a different location, so you won't have tests from within the interpreter.
 
 # Common Errors
 
