@@ -18,14 +18,18 @@ If those are not suitable for your setup, create a file `local.properties` in th
   If you are using IntelliJ, this comes with the Scala plugin.
   http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html
 
-3. Compile KeYmaera X with the Scala Build Tool: from the **root of the repository** (the directory containing build.sbt), run `sbt compile`
+3. Clone KeYmaera X from [github.com/LS-Lab/KeYmaeraX-Release](https://github.com/LS-Lab/KeYmaeraX-Release) into a folder `<keymaerax-root>` of your choice
 
-4. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
+4. Create a folder named `keymaerax-projects` in `<keymaerax-root>`/keymaerax-webui/src/main/resources. Clone the examples from [github.com/LS-Lab/KeYmaeraX-projects](https://github.com/LS-Lab/KeYmaeraX-projects) into `<keymaerax-root>`/keymaerax-webui/src/main/resources/keymaerax-projects
+
+5. Compile KeYmaera X with the Scala Build Tool: from the **root of the repository** `<keymaerax-root>` (the directory containing build.sbt), run `sbt compile`
+
+6. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
 
     `rm -rf ~/.keymaerax/cache
     sbt "test-only edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"`
 
-5. Optional: test your installation by running the full regression test suite:
+7. Optional: test your installation by running the full regression test suite:
 
     `sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest`
 
