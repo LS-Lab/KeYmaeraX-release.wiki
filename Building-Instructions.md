@@ -116,7 +116,7 @@ Explanation: SBT creates class files in target/scala<version>/classes, where <ve
 
 ## Out of Memory Error
 
-See the README for a fix.
+See [README.md](https://github.com/LS-Lab/KeYmaeraX-release/blob/master/README.md) for a fix.
 
 ## The Ubuntu Encrypted Home Directory Problem
 
