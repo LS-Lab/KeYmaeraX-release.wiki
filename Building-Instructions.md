@@ -53,13 +53,17 @@ API documentation is provided at `http://keymaeraX.org/scaladoc` while local doc
 
 # How to Test
 
-The full test suite can be run from command line, e.g., by
+The full but lengthy test suite can be run from command line, e.g., by
 
     sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest 
 
+Leaving out slow tests can be run, e.g., by
+
+    sbt "test-only -- -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest -l edu.cmu.cs.ls.keymaerax.tags.SlowTest -l edu.cmu.cs.ls.keymaerax.tags.ExtremeTest"
+
 A quicker smoke test suite can be run from command line, e.g., by
 
-    sbt "test-only -- -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest -l edu.cmu.cs.ls.keymaerax.tags.SlowTest"
+    sbt "test-only -- -n edu.cmu.cs.ls.keymaerax.tags.SummaryTest -n edu.cmu.cs.ls.keymaerax.tags.CheckinTest"
 
 Selectively running individual test cases within the sbt interactive mode:
 
