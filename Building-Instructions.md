@@ -53,6 +53,7 @@ API documentation is provided at `http://keymaeraX.org/scaladoc` while local doc
 
 # How to Test
 
+Before running any tests, start KeYmaera X, configure it correctly from the web user interface, and make sure it is operational.
 The full but lengthy test suite can be run from command line, e.g., by
 
     sbt test -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest 
