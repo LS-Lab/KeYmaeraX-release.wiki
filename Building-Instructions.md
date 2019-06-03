@@ -117,10 +117,6 @@ Explanation: SBT creates class files in target/scala<version>/classes, where <ve
 
 # Common Errors
 
-## Out of Memory Error
-
-See [README.md](https://github.com/LS-Lab/KeYmaeraX-release/blob/master/README.md) for a fix.
-
 ## The Ubuntu Encrypted Home Directory Problem
 
 Scala doesn't play well with encrypted home directories on Ubuntu. I have no idea how to fix this. My work-around is to work from a directory outside of my home directory (e.g., I cloned the source into /var/keymaera).
