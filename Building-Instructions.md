@@ -105,6 +105,17 @@ Extended build instructions and solutions to other common sbt problems:
 
 https://github.com/LS-Lab/KeYmaeraX-Release/wiki/Building-Instructions
 
+## Version conflict(s) in library dependencies
+
+The following build warning is a version conflict in akka-http that is believed to be harmless, see [https://github.com/akka/akka-http/issues/2055](github.com/akka/akka-http/issues/2055). 
+
+    [warn] Found version conflict(s) in library dependencies; some are suspected to be binary incompatible:
+    [warn] 
+    [warn] * org.scala-lang.modules:scala-xml_2.12:1.1.1 is selected over 1.0.6
+    [warn]     +- com.typesafe.akka:akka-http-xml_2.12:10.1.8 ()     (depends on 1.1.1)
+    [warn]     +- org.scala-lang:scala-compiler:2.12.8               (depends on 1.0.6)
+
+
 # Running the Interpreter
 
 Short solution:
