@@ -62,7 +62,7 @@ The full but lengthy test suite can be run from command line, e.g., by
 
 Leaving out slow tests can be run, e.g., by
 
-    sbt "test-only -- -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest -l edu.cmu.cs.ls.keymaerax.tags.SlowTest -l edu.cmu.cs.ls.keymaerax.tags.ExtremeTest"
+    sbt "test-only -- -l edu.cmu.cs.ls.keymaerax.tags.SlowTest -l edu.cmu.cs.ls.keymaerax.tags.ExtremeTest -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest"
 
 A quicker smoke test suite can be run from command line, e.g., by
 
