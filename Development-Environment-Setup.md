@@ -40,7 +40,7 @@ If you choose to use the IntelliJ IDEA development environment, install it:
 
 Project Setup
 - Make sure you have defined the JLINK_JAR_LOCATION environment variable (see FAQ).
-- Create a new Scala project, backed by SBT
+- Create a new Scala project, backed by SBT (File->New->Project... on the dialog select Scala->sbt then follow the dialog instructions)
 - Select a JDK as your project SDK, add a new one if not previously added
 - Check `update automatically` (not checked by default), so that updates to build.sbt are reflected automatically in the project. You may also want to check the "Download and compile sources" options.
 - If the bundled version of sbt is not working for you, you can specify your own version here.
