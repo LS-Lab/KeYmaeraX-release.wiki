@@ -38,7 +38,7 @@ If you choose to use the IntelliJ IDEA development environment, install it:
 - Install IntelliJ IDEA
 - Install the Scala plugin for IntelliJ (the IntelliJ installer will ask you if you want to do this)
 
-Project Setup
+### Project Setup
 - Make sure you have defined the JLINK_JAR_LOCATION environment variable (see FAQ).
 - Create a new Scala project, backed by SBT (File->New->Project... on the dialog select Scala->sbt then follow the dialog instructions)
 - Select a JDK as your project SDK, add a new one if not previously added
@@ -52,10 +52,13 @@ Create a new run configuration of type Application for the KeYmaera X Web UI.
 - Check "Single instance only"
 - Make sure the JVM option `-Xss20M` is included in the run configuration.
 
-Test Cases:
+### Test Cases
 - Right click on project folder `keymaerax-webui/src/test` to mark this directory as Test Sources Root.
 - Make sure the JVM option `-Xss20M` is included in the run configuration.
 - Right click on the test folder to run all its ScalaTests.
+
+### Enabling logging
+- Run with `-Dlog4j.<level>` where `<level>` is replaced with the desired log level (`fatal`, `error`, `warn`, `info`, `debug`, `all`)
 
 Tagged Test Suite:
 Run Configurations Drop-down in Toolbar
