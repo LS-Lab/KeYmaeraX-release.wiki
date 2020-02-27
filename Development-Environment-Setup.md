@@ -57,9 +57,6 @@ Create a new run configuration of type Application for the KeYmaera X Web UI.
 - Make sure the JVM option `-Xss20M` is included in the run configuration.
 - Right click on the test folder to run all its ScalaTests.
 
-### Enabling logging
-- Run with `-Dlog4j.<level>` where `<level>` is replaced with the desired log level (`fatal`, `error`, `warn`, `info`, `debug`, `all`)
-
 Tagged Test Suite:
 Run Configurations Drop-down in Toolbar
  -> Edit Configurations
@@ -71,8 +68,12 @@ Run Configurations Drop-down in Toolbar
  -> Select "keymaerax" as SDK and classpath of module
  -> Apply/OK
 
-##### IntelliJ FAQ
-============
+### Enabling logging
+- Run with `-Dlog4j.<level>` where `<level>` is replaced with the desired log level (`fatal`, `error`, `warn`, `info`, `debug`, `all`)
+
+
+
+### IntelliJ FAQ
 If, at any time, you run into problems during the compilation process in IntelliJ, check the `File->Project Structure->Modules->core->Dependencies` to make sure the appropriate files such as `SBT: unmanaged-jars` are checked. This is necessary for IntelliJ to find JLink.jar. IntelliJ keeps forgetting about it, so you may have to check repeatedly. If the problems persist, do `File->Invalidate Caches / Restart`.
 
 
