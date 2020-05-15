@@ -10,6 +10,10 @@ If those are not suitable for your setup, create a file `local.properties` in th
 
 Several example paths are listed in [Readme.md](https://github.com/LS-Lab/KeYmaeraX-release#default-configuration-parameters-per-operating-system)
 
+# IDE Setup (Optional)
+
+[[Development Environment Setup]]
+
 # How to Build
 
 1. Install Java JDK 1.8 from http://www.java.com/getjava/
