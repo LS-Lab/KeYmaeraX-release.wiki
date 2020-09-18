@@ -2,6 +2,8 @@
 KeYmaera X uses a slightly different syntax for dL from the presentation given in lectures and papers.
 This is in order to more closely match the syntax used by common programming languages and make it easier to parse. As usual, the syntax is divided into terms, formulas, and hybrid programs.
 
+For more detail, see [KeYmaera X Tutorial](http://keymaerax.org/Xtutorial.html)
+
 ## Syntax by Example
 
 The KeYmaera X syntax for basic formulas in real arithmetic, such as 
