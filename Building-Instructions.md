@@ -17,10 +17,9 @@ Several example paths are listed in [Readme.md](https://github.com/LS-Lab/KeYmae
 # How to Build
 
 1. Install Java JDK 1.8 from http://www.java.com/getjava/
-  Versions 1.9-1.10 of JDK also work but 1.8 is recommended for Scala and 1.11 is not yet supported.
+  Versions 1.9-1.11 of JDK also work but 1.8 is recommended for Scala.
 
-2. Install the Scala Build Tool (SBT) on your system. It is available here: http://www.scala-sbt.org/
-  (Version 0.13 or greater recommended. Other versions may work).
+2. Install the Scala Build Tool (SBT) Version 0.13.17 on your system. It is available here: http://www.scala-sbt.org/
   If you are using IntelliJ, this comes with the Scala plugin.
   http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html
 
@@ -45,6 +44,13 @@ The web user interface of KeYmaera X can be started as follows:
 
     sbt clean assembly
     java -jar keymaerax.jar
+
+The KeYmaera X core proof checker can be started as follows:
+
+    sbt "project core" clean assembly
+    # install Z3 in ~/.keymaerax/
+    java -jar keymaerax-core.jar -setup
+    java -jar keymaerax-core.jar -prove path/to/archive.kyx
 
 If the jar does not start because of an error `no manifest found`, then first run `sbt clean`.
 In case of errors about `invalid or corrupt jarfile`, please update Java to a newer version.
