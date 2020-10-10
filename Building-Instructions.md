@@ -16,8 +16,8 @@ Several example paths are listed in [Readme.md](https://github.com/LS-Lab/KeYmae
 
 # How to Build
 
-1. Install Java JDK 1.8 from http://www.java.com/getjava/
-  Versions 1.9-1.11 of JDK also work but 1.8 is recommended for Scala.
+1. Install Java JDK 1.8 from http://www.java.com/getjava/ or from https://openjdk.java.net/
+   (JDK versions 1.9-12 also work but 1.8 is recommended for Scala; Java13 onwards does not work)
 
 2. Install the Scala Build Tool (SBT) Version 0.13.17 on your system. It is available here: http://www.scala-sbt.org/
   If you are using IntelliJ, this comes with the Scala plugin.
