@@ -1,15 +1,15 @@
 A common issue when trying to verify interesting dynamics in KeYmaera X is that dL and KeYmaera X do not provide any native support for trigonometric or other transcendental functions, and thus such functions must be expressed as differential equations instead. There is a good reason for this: arithmetic problems over polynomials are decidable, but over transcendental functions they are not.
 
-If we wish to reason about transcendental functions using the polynomials that KeYmaera X knows and loves, we need to approximate them from above or below. Luckily, there is a general approach for upper or lower-bounding arbitrary (continuous) functions: Taylor Series! Recall that a function can be rewritten as a power series using its derivatives:
+If we wish to reason about transcendental functions using the polynomials that KeYmaera X knows and loves, we need to approximate them from above or below. Luckily, there is a general approach for upper or lower-bounding arbitrary (continuous) functions: Taylor Series! Recall that a function can be rewritten as a power series using its derivatives: 
 
-    f(x) = \sum_{i=0}^\infty  f^{(i)}(0)x^i/i!
+<img src="https://render.githubusercontent.com/render/math?math=f(x) = \sum_{i=0}^\infty  \frac{f^{(i)}(0)x^i}{i!}"><br/>
 
 If we take the first k terms of this series for some constant `k`, we will not recover `f(x)` exactly, but it is generally easy to tell whether the first `k` terms are an upper bound vs. a lower bound. In either case, we can prove that this bound is in fact a bound, which can often be used in place of an exact solution when implementing a controller + proving a safety theorem.
 
 # Example 1: Natural logarithm `ln(1 - x)`
 The function `f(x) = ln(1 - x)` has the following Taylor series when `0 < x < 1`:
 
-    ln(1 - x) = \sum_{i=1}^\infty -x^i/i
+<img src="https://render.githubusercontent.com/render/math?math=ln(1 - x) = \sum_{i=1}^\infty \frac{-x^i}{i}"><br/>
 
 And since `ln(1-x) = 1/(x-1)`, we express it with the ODE `{x' = 1, ln' = 1/(x-1)}`.
 The following KeYmaera X model expresses the 3rd-degree taylor bound for `ln(1-x)`:
@@ -47,8 +47,8 @@ How do we know that this ODE solves exactly to `cosh(x)` and `sinh(x)` instead o
 
 `cosh` and `sinh` also have nice Taylor series representations:
 
-    cosh(x) = \sum_{i=0}^\infty x^{2i}/(2i)!
-    sinh(x) = \sum_{i=0}^\infty x^{2i+1}/(2i+1)!
+<img src="https://render.githubusercontent.com/render/math?math=\cosh(x) = \sum_{i=0}^\infty \frac{x^{2i}}{(2i)!}"><br/>
+<img src="https://render.githubusercontent.com/render/math?math=\sinh(x) = \sum_{i=0}^\infty \frac{x^{2i %2B 1}}{(2i %2B 1)!}"><br/>
 
 Which is to say that `cosh(x) + sinh(x) = e^x`, and `cosh` gets all the even terms of the `e^x` power series while `sinh` gets the odd ones. The following KeYmaeara X model expresses the third Taylor bound for `sinh`:
 
