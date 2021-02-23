@@ -107,6 +107,28 @@ http://www.scalatest.org/user_guide
 
 # FAQ: Build Problems
 
+## Class file version mismatch
+
+A class version mismatch upon running keymaerax.jar indicates that the compiler used for building the jar is incompatible with the Java runtime used for executing:
+
+    Exception in thread "main" java.lang.UnsupportedClassVersionError: ... has been 
+    compiled by a more recent version of the Java Runtime (class file version X), 
+    this version of the Java Runtime only recognizes class file versions up to Y
+
+Consult the [major version number of the class file format](https://en.wikipedia.org/wiki/Java_class_file) to find out which version (X) is needed to run the jar file.
+
+## Oracle JDK 1.8.0_281
+
+Building with Oracle JDK 1.8.0_281 succeeds, but running the resulting jar with the same JDK reports a class version mismatch error.
+
+    Exception in thread "main" java.lang.UnsupportedClassVersionError: ... has been 
+    compiled by a more recent version of the Java Runtime (class file version 59.0), 
+    this version of the Java Runtime only recognizes class file versions up to 52.0
+
+To fix this problem, either switch to an earlier minor version of Oracle JDK 1.8 for building, or switch to Java 15 for running the jar.
+
+## SBT Memory
+
 If, at any time, you run into problems during the compilation process, use `sbt clean` for a fresh start to remove stale files. If the problems persist, use `sbt clean` followed by `sbt reload`. On a few computers you may have to edit your environment variables, e.g., `~/.bashrc` or  `~/.profile` to include something like
 
     export SBT_OPTS="-Xss20M -Xms8000M"
