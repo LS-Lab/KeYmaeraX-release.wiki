@@ -32,7 +32,7 @@ The command line prints an error
     compiled by a more recent version of the Java Runtime (class file version X), 
     this version of the Java Runtime only recognizes class file versions up to Y
 
-Solution: KeYmaera X needs at least Java 1.8. Install Java 1.8 or newer.
+Solution: KeYmaera X needs at least Java 1.8. Install Java 1.8 or newer and double-check with `java -version` that Java 1.8 is used for running from the command line.
 
 ## Mathematica 12.2
 
