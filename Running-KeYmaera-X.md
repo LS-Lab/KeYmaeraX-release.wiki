@@ -12,6 +12,18 @@ On MacOS, the error
 
 indicates that you have to use the `Right-click→Open` menu the first time you start `keymaerax.jar` and/or allow starting it in the security settings.
 
+## Multiple KeYmaera X Running
+
+The command line warning
+
+    [launcher] WARNING: A lock file exists but nothing is bound to the KeYmaera X web server's port.
+    Deleting the lock file and starting KeYmaera X. If you experience errors, try killing all
+    instances of KeYmaera X from your system's task manager.
+
+indicates that KeYmaera X might be running or did not shut down correctly.
+
+Solution: Shut down other KeYmaera X instances before starting a new one. If none is running, delete the file `~/.keymaerax/lockfile` (on Windows: `C:\Users\[You]\.keymaerax\lockfile`) and try starting again.
+
 ## Missing/wrong MathKernel
 
 KeYmaera X displays 
