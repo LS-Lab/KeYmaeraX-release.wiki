@@ -10,6 +10,14 @@ If those are not suitable for your setup, create a file `local.properties` in th
 
 Several example paths are listed in [Readme.md](https://github.com/LS-Lab/KeYmaeraX-release#default-configuration-parameters-per-operating-system)
 
+## Mathematica 12.1
+
+Incompatible for building: build with JLink.jar from Mathematica/Wolfram Engine up to v12.0, then run with Mathematica 12.1.
+
+## Mathematica 12.2
+
+Incompatible for both building and running due to a backwards-incompatible change in the JLink native library code.
+
 # IDE Setup (Optional)
 
 [[Development Environment Setup]]
