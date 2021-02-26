@@ -16,10 +16,32 @@ Solution: Open the KeYmaera X preferences and enter/fix the path (default paths 
 
 ## Missing/wrong Mathematica/Wolfram Engine native library configuration
 
-The command line prints and error
+The command line prints an error
 
     Fatal error: cannot find the required native library named JLinkNativeLibrary.
 
 Effect: Mathematica is not available, KeYmaera X will use Z3 instead and work with limited functionality.
 
 Solution: Search the file `libJLinkNativeLibrary.jnilib` (MacOS, inside the `/Applications/Mathematica.app` package), `libJLinkNativeLibrary.so` (Linux), or `JLinkNativeLibrary.dll` (Windows). Open the KeYmaera X preferences and enter the path without file name, or edit the configuration file `~/.keymaerax/keymaerax.conf` (on Windows: `C:\Users\[You]\.keymaerax\keymaerax.conf`) to fix the entry `MATHEMATICA_JLINK_LIB_DIR` or `WOLFRAMENGINE_JLINK_LIB_DIR`.
+
+## Java Class File Version Mismatch
+
+The command line prints an error
+
+    Exception in thread "main" java.lang.UnsupportedClassVersionError: ... has been 
+    compiled by a more recent version of the Java Runtime (class file version X), 
+    this version of the Java Runtime only recognizes class file versions up to Y
+
+Solution: KeYmaera X needs at least Java 1.8. Install Java 1.8 or newer.
+
+## Mathematica 12.2
+
+Incompatible with KeYmaera X.
+
+## Unsupported `getCallerClass`
+
+The command line prints a warning
+
+    WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
+
+Solution: ignore
