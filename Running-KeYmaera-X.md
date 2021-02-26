@@ -4,6 +4,14 @@ For troubleshooting, run KeYmaera X from the command line with
     
     java -jar keymaerax.jar
 
+## First-Time Startup on MacOS
+
+On MacOS, the error 
+
+    "keymaerax.jar" cannot be opened because it is from an unidentified developer 
+
+indicates that you have to use the `Right-click→Open` menu the first time you start `keymaerax.jar` and/or allow starting it in the security settings.
+
 ## Missing/wrong MathKernel
 
 KeYmaera X displays 
