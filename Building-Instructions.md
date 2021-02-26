@@ -135,6 +135,16 @@ Building with Oracle JDK 1.8.0_281 succeeds, but running the resulting jar with 
 
 To fix this problem, either switch to an earlier minor version of Oracle JDK 1.8 for building, or switch to Java 15 for running the jar.
 
+## Mathematica
+
+Mathematica 12.1 is incompatible for building and fails with errors similar to: 
+    
+    MathematicaLink.scala:377:20: overloaded method constructor Expr with alternatives
+
+To fix this error, build with JLink.jar from up to Mathematica/Wolfram Engine 12.0, then run with Mathematica 12.1.
+
+Mathematica 12.2 is incompatible for both building and running due to a backwards-incompatible change in the JLink native library code.
+
 ## SBT Memory
 
 If, at any time, you run into problems during the compilation process, use `sbt clean` for a fresh start to remove stale files. If the problems persist, use `sbt clean` followed by `sbt reload`. On a few computers you may have to edit your environment variables, e.g., `~/.bashrc` or  `~/.profile` to include something like
