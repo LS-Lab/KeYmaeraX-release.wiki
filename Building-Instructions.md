@@ -115,6 +115,18 @@ http://www.scalatest.org/user_guide
 
 # FAQ: Build Problems
 
+## SBT Version
+
+The build error
+
+    error: not found: value AssemblyPlugin (or one of many others, e.g., ScalaUnidoc, MergeStrategy, ...)
+
+indicates that the installed SBT version might be too recent. In the build output look for line 
+
+    [info] welcome to sbt
+
+to inspect the SBT version. It should read 0.13.17. More recent SBT versions are not supported.
+
 ## Class file version mismatch
 
 A class version mismatch upon running keymaerax.jar indicates that the compiler used for building the jar is incompatible with the Java runtime used for executing:
