@@ -54,9 +54,15 @@ The command line prints an error
 
 Solution: KeYmaera X needs at least Java 1.8. Install Java 1.8 or newer and double-check with `java -version` that Java 1.8 is used for running from the command line.
 
-## Mathematica 12.2
+## Mathematica/Wolfram Engine 12.2 and 12.3 on Ubuntu
 
-Incompatible with KeYmaera X.
+The command line prints an error
+    
+    {PATH_TO_JVM}: symbol lookup error: {PATH_TO_JLINK}: undefined symbol: uuid_generate
+
+Solution: locate `libuuid.so` using `find / -type f -iname "libuuid*"`, located for example in `/lib/x86_64-linux-gnu/libuuid.so.1.3.0`.
+
+Then start KeYmaera X as follows: `export LD_PRELOAD=/lib/x86_64-linux-gnu/libuuid.so.1.3.0;java -jar keymaerax.jar`
 
 ## Unsupported `getCallerClass`
 
