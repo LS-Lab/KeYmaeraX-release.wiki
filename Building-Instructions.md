@@ -14,9 +14,20 @@ Several example paths are listed in [Readme.md](https://github.com/LS-Lab/KeYmae
 
 Incompatible for building: build with JLink.jar from Mathematica/Wolfram Engine up to v12.0, then run with Mathematica 12.1.
 
-## Mathematica 12.2
+## Mathematica 12.2+
 
 Incompatible for both building and running due to a backwards-incompatible change in the JLink native library code.
+(Multiple items in the issue tracker: [83](https://github.com/LS-Lab/KeYmaeraX-release/issues/83), [72](https://github.com/LS-Lab/KeYmaeraX-release/issues/72).) 
+You will get an error like:
+
+```Error: {PATH_TO_JVM}: symbol lookup error: {PATH_TO_JLINK}: undefined symbol: uuid_generate```
+
+Per Stefan, a temporary workaround follows:
+
+1. Locate libuuid.so using `find / -type f -iname "libuuid*"`, for example in `/lib/x86_64-linux-gnu/libuuid.so.1.3.0`.
+2. Then start KeYmaera X as follows: `export LD_PRELOAD={path to libuuid.so}; java -jar keymaerax.jar`
+
+
 
 # IDE Setup (Optional)
 
