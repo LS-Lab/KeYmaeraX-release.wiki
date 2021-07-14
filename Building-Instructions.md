@@ -17,7 +17,7 @@ Incompatible for building: build with JLink.jar from Mathematica/Wolfram Engine 
 ## Mathematica 12.2+
 
 Incompatible for both building and running due to a backwards-incompatible change in the JLink native library code.
-(Multiple items in the issue tracker: [83](https://github.com/LS-Lab/KeYmaeraX-release/issues/83), [72](https://github.com/LS-Lab/KeYmaeraX-release/issues/72).) 
+(See [Issue 72](https://github.com/LS-Lab/KeYmaeraX-release/issues/72).) 
 You will get an error like:
 
 ```Error: {PATH_TO_JVM}: symbol lookup error: {PATH_TO_JLINK}: undefined symbol: uuid_generate```
