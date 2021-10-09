@@ -151,6 +151,11 @@ Building with Oracle JDK 1.8.0_281 succeeds, but running the resulting jar with 
 
 To fix this problem, either switch to an earlier minor version of Oracle JDK 1.8 for building, or switch to Java 15 for running the jar.
 
+## JDK 11
+
+Build will fail on JDK 11 with the error message `value toList is not a member of java.util.stream.Stream[String]`.
+This is because of a method from the JDK hides a scala function (https://github.com/scala/bug/issues/11125).
+
 ## Mathematica
 
 Mathematica 12.1 is incompatible for building and fails with errors similar to: 
