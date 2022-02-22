@@ -43,7 +43,7 @@ class QETools extends TacticTestBase {
 
 ## Partial Observability ModelPlex
 
-ModelPlex for partially observable systems ([arXiv](https://arxiv.org/abs/1811.06502)) enables uniform treatment of various sources of uncertainty and unobservability in ModelPlex, including sensor measurement uncertainty, actuator disturbance, and unknown quantities/parameters. Partial ModelPlex monitors can retroactively add uncertainty to idealized hybrid system models.
+[ModelPlex for partially observable systems](https://arxiv.org/abs/1811.06502) enables uniform treatment of various sources of uncertainty and unobservability in ModelPlex, including sensor measurement uncertainty, actuator disturbance, and unknown quantities/parameters. Partial ModelPlex monitors can retroactively add uncertainty to idealized hybrid system models.
 
 As an example, the instructions here use a model of a [water tank with flow disturbance](https://github.com/LS-Lab/KeYmaeraX-projects/blob/master/modelplex/partialobservability.kyx).
 
