@@ -41,6 +41,61 @@ class QETools extends TacticTestBase {
 
 # ModelPlex API
 
+## ModelPlex Model Monitors for Non-Solvable ODEs
+
+Model monitors check whether the system behaves consistently with the modeled differential equations. Automated synthesis of model monitors assumes that the differential equations are solvable in order to derive exact monitor conditions that describe the expected behavior. For differential equations without polynomial solutions (e.g., non-linear differential equations), instead of using solutions ModelPlex can inspect proofs to find safety-relevant regions that confine the differential equations.
+
+```scala
+val Some(spec) = KeYmaeraXArchiveParser.getEntry("A KeYmaera X specification with a proof", io.Source.fromFile("/path/to/spec.kyx").mkString)
+ModelPlex.createNonlinearModelApprox(spec.name, spec.tactics.head._3, spec.defs)(spec.model)
+```
+
+In order to approximate differential equations from proofs, the specification file must contain a proof tactic, e.g., as in the entry "ModelPlex/Partial Observability/Curved Ground Robot Motion is Safe" in [partialobservability.kyx](https://github.com/LS-Lab/KeYmaeraX-projects/blob/master/modelplex/partialobservability.kyx).
+
+ModelPlex then reads off safety regions from _differential invariant_ (`diffInvariant`) and _differential cut_ (`dC`) steps in the proof. The discrete approximation has the shape below, e.g., see the entry "ModelPlex/Partial Observability/Approximated Curved Ground Robot Motion is Safe" in [partialobservability.kyx](https://github.com/LS-Lab/KeYmaeraX-projects/blob/master/modelplex/partialobservability.kyx) for an example of a discrete approximation derived from the specification above.
+
+```
+HP ghosts ::= { x_0:=x; };
+HP approxPlant ::= { x:=*; };
+HP evolDomTest ::= { ?Q(x); };
+
+HP discretePlant ::= {
+  ghosts;
+  evolDomTest;
+  approxPlant;
+  evolDomTest;
+};
+```
+
+The intuition behind this discrete approximation is that not all safety proofs rely on the exact differential equations to prove safety. Some only need to know that the continuous behavior stayed inside a certain region as documented by differential cut/differential weakening steps in the proof and the evolution domain constraint in the model.
+
+This discrete approximation step is possible when the tactics in `spec.tactics.head._3` have a certain shape: all differential equation reasoning first builds a region by using differential cut/differential invariant steps, and then discards the exact continuous behavior using differential weakening, as illustrated in the tactic shape below.
+
+```
+implyR(1);
+loop("J(x)", 1); <(
+  "Init": QE,
+  "Post": QE,
+  "Step":
+    composeb(1);
+    choiceb(1);
+    andR(1); <(
+      "[left branch;]p(x)":
+        diffInvariant("I_1(x,x_0)", 1);
+        diffInvariant("I_2(x,x_0)", 1);
+        dW(1);
+        QE,
+      "[right branch;]p(x)":
+        diffInvariant("I_1(x,x_0)", 1);
+        diffInvariant("I_3(x,x_0)", 1);
+        dW(1);
+        QE
+    )
+)
+```
+
+All branches in the proof first perform `diffInvariant` steps to describe the relevant safety region, and then end in `dW`. The procedure `ModelPlex.createNonlinearModelApprox` picks up the conditions `I_1`, `I_2`, and `I_3` from the proof. The resulting model monitors then check the true continuous behavior for staying inside these conditions.
+
 ## Partial Observability ModelPlex
 
 [ModelPlex for partially observable systems](https://arxiv.org/abs/1811.06502) enables uniform treatment of various sources of uncertainty and unobservability in ModelPlex, including sensor measurement uncertainty, actuator disturbance, and unknown quantities/parameters. Partial ModelPlex monitors can retroactively add uncertainty to idealized hybrid system models.
