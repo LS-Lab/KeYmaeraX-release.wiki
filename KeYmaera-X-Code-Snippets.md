@@ -62,7 +62,7 @@ As an example, the instructions here use a model of a [water tank with flow dist
    ```
    ModelPlex monitors all variables that are bound by the model. If some of those variables are not observable in the system (e.g., because there are no sensors directly providing measurements for a certain quantity) or only observable with measurement uncertainty, they are still state variables but will be characterized using existential quantifiers. Model parameters can also be treated as unobservable.
 
-3. Specify sensors
+3. Specify sensors (optional)
    ```scala
    val unobservable: ListMap[NamedSymbol, Option[Formula]] = ListMap(
       Variable("l") -> Some("0 <= lU() & lS-lU() <= l & l <= lS+lU()".asFormula),
@@ -70,6 +70,8 @@ As an example, the instructions here use a model of a [water tank with flow dist
       Function("D", None, Unit, Real) -> None)
    ```
    In this example, we declare that the water tank load `l` is not observable as an exact quantity as mandated by the model, but our system provides a sensor `lS` subject to measurement uncertainty `lU()`, which becomes a parameter of the monitor. For actuation, the example model is more detailed by distinguishing between the flow `f` chosen by the controller and the actual flow `fd` and its disturbance bounds `D`. The true `fd` is entirely unobservable and we may not know `D`, so declare them both as `None`.
+
+If all bound variables of the model are observable, define ```val unobservable = ListMap.empty```.
 
 4. Create the ModelPlex conjecture
    ```scala
