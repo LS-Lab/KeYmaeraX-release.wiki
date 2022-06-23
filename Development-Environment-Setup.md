@@ -11,6 +11,13 @@ First, install all dependencies. A development environment for KeYmaera X depend
 Second, you will need to set your `JLINK_JAR_LOCATION` environmental variable to the location of Mathematica's `JLink.jar`. 
 
 Third, if you are not using a Mac or if you installed Mathematica to a non-default location, copy `default.properties` to `local.properties` and then modify the path in `local.properties`
+* On Linux use 
+`mathematica.jlink.path=/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar` or similar. 
+* On MacOS, use
+`mathematica.jlink.path=/Applications/Mathematica.app/Contents/SystemFiles/Links/JLink/JLink.jar` or similar.
+* On Windows, use 
+`mathematica.jlink.path=C:/Program Files/Wolfram Research/Mathematica/13.0/SystemFiles/Links/Jlink/Jlink.jar` or similar.
+
 
 After installing all dependencies and setting your environmental variable and `local.properties`, we strongly recommend installing the IntelliJ IDE and its Scala plugin.
 
@@ -28,7 +35,7 @@ Second, Download, install, and activate Mathematica. (CMU students, staff, and f
 
 Third, set the `JLINK_JAR_LOCATION` environmental variable in your .bashrc file and then source your .bashrc. To do so, add the line `export JLINK_JAR_LOCATION="/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar"` to your .bashrc and then run `. .bashrc`
 
-Fourth, create a file called `local.properties` and insert `mathematica.jlink.path=/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar` or similar.
+Fourth, create a file called `local.properties` and on Linux insert `mathematica.jlink.path=/usr/local/Wolfram/Mathematica/10.0/SystemFiles/Links/JLink/JLink.jar` or similar. 
 
 To test your installation, from the root of the repository (the directory containing build.sbt), run `sbt compile`
 
