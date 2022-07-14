@@ -39,7 +39,22 @@ Fourth, create a file called `local.properties` and on Linux insert `mathematica
 
 To test your installation, from the root of the repository (the directory containing build.sbt), run `sbt compile`
 
-## IntelliJ IDEA Development Environment
+## IntelliJ Idea 2022.1 Development Environment
+
+- Download and install IntelliJ
+- Start IntelliJ
+- On the start screen: click Plugins and install the Scala plugin (restart the IDE)
+
+### Project setup
+- When the start screen is visible: click File->New->Project from Existing Sources (do not use New Project from the start screen)
+- Select the directory with the KeYmaeraX-release sources
+- Select Import project from external model
+- Select sbt from the list
+- Pick any project name, e.g., KeYmaeraX-release
+- Select a JDK version 1.8
+- Click Create
+
+## IntelliJ IDEA Development Environment (Old)
 
 If you choose to use the IntelliJ IDEA development environment, install it:
 - Install IntelliJ IDEA
