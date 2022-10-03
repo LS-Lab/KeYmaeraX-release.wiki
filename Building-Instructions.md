@@ -44,7 +44,7 @@ A temporary workaround follows:
 6. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
 
     `rm -rf ~/.keymaerax/cache
-    sbt "test-only edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"`
+    sbt "testOnly edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"`
 
 7. Optional: test your installation by running the full regression test suite:
 
@@ -84,11 +84,11 @@ The full but lengthy test suite can be run from command line, e.g., by
 
 Leaving out slow tests can be run, e.g., by
 
-    sbt "test-only -- -l edu.cmu.cs.ls.keymaerax.tags.SlowTest -l edu.cmu.cs.ls.keymaerax.tags.ExtremeTest -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest"
+    sbt "testOnly -- -l edu.cmu.cs.ls.keymaerax.tags.SlowTest -l edu.cmu.cs.ls.keymaerax.tags.ExtremeTest -l edu.cmu.cs.ls.keymaerax.tags.IgnoreInBuildTest -l edu.cmu.cs.ls.keymaerax.tags.TodoTest"
 
 A quicker smoke test suite can be run from command line, e.g., by
 
-    sbt "test-only -- -n edu.cmu.cs.ls.keymaerax.tags.SummaryTest -n edu.cmu.cs.ls.keymaerax.tags.CheckinTest"
+    sbt "testOnly -- -n edu.cmu.cs.ls.keymaerax.tags.SummaryTest -n edu.cmu.cs.ls.keymaerax.tags.CheckinTest"
 
 Selectively running individual test cases within the sbt interactive mode:
 
