@@ -43,8 +43,10 @@ A temporary workaround follows:
 
 6. Reinitialize the lemma database by deleting the KeYmaera X cache in your home directory and run the lemma initialization as follows:
 
-    `rm -rf ~/.keymaerax/cache
-    sbt "testOnly edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"`
+    ```
+    rm -rf ~/.keymaerax/cache
+    sbt "testOnly edu.cmu.cs.ls.keymaerax.btactics.DerivedAxiomsTests"
+    ```
 
 7. Optional: test your installation by running the full regression test suite:
 
