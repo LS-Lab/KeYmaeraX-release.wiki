@@ -52,6 +52,8 @@ To test your installation, from the root of the repository (the directory contai
 - Select sbt from the list
 - Pick any project name, e.g., KeYmaeraX-release
 - Select a JDK version 1.8
+    - also select 1.8 in Intelli/J Settings -> Build, Execution, Deployment -> Compiler -> Scala Compile Server -> JVM -> JDK
+    - The setting is incorrect when errors such as `scalac: Error: java.lang.RuntimeException: /packages cannot be represented as URI` occur.
 - Click Create
 
 ## IntelliJ IDEA Development Environment (Old)
