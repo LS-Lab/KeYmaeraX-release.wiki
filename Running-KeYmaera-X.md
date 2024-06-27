@@ -52,7 +52,7 @@ The command line prints an error
     compiled by a more recent version of the Java Runtime (class file version X), 
     this version of the Java Runtime only recognizes class file versions up to Y
 
-Solution: KeYmaera X needs at least Java 1.8. Install Java 1.8 or newer and double-check with `java -version` that Java 1.8 is used for running from the command line.
+Solution: KeYmaera X needs at least Java 11. Install Java 11 or newer and double-check with `java -version` that Java 11 is used for running from the command line.
 
 ## Mathematica/Wolfram Engine 12.2 and 12.3 on Ubuntu
 
@@ -71,3 +71,18 @@ The command line prints a warning
     WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
 
 Solution: ignore
+
+## Corrupt file
+
+The command line prints an error
+
+    Invalid or corrupt jarfile
+
+Solution: KeYmaera X needs at least Java 11. Install Java 11 or newer and double-check with `java -version` that Java 11 is used for running from the command line.
+
+## Weird behavior after an update
+
+Solution: clean your local cache by removing the directory ~/.keymaerax/cache. You can also rename the model and proof database ~/.keymaerax/keymaerax.sqlite.
+
+It is good practice to periodically export KeYmaera X proof archives to separate files. 
+
